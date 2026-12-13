@@ -1,0 +1,82 @@
+// 3D scenes of the VoxHire deck. Board coordinates: x east, y south, z up; h = block height.
+// g groups blocks and paths so a step can light them; steps[k-1] = {on: [block groups], p: [path groups]}.
+import type { SceneDef } from "../kit";
+
+export const SCENES = {
+  cover: { W: 420, H: 420, rx: 60, rz: -30, k: 1.05, oy: 10, bare: true, spin: 5, blocks: [
+    { x: 30, y: 30, w: 360, d: 360, h: 26, k: "gbase", icon: "volume", fz: 0 },
+    { x: 75, y: 75, w: 270, d: 270, h: 30, k: "gcore", icon: "layers", fz: 95 },
+    { x: 120, y: 120, w: 180, d: 180, h: 22, k: "gtop", fz: 185 },
+    { x: 140, y: 140, w: 40, d: 40, h: 40, k: "gcube", fz: 207 },
+    { x: 205, y: 170, w: 40, d: 40, h: 40, k: "gcube", fz: 207 },
+    { x: 160, y: 225, w: 40, d: 40, h: 40, k: "gcube", fz: 207 }] },
+
+  arch: { W: 1200, H: 600, rx: 54, rz: -5, k: .68, ox: 50, oy: -6, sway: 4, zones: [{ x: 640, y: 30, w: 370, d: 360 }], blocks: [
+    { g: "zone", x: 1009, y: 389, w: 2, d: 2, h: 0, k: "none" },
+    { g: "cli", x: 20, y: 110, w: 130, d: 90, h: 30, k: "client", icon: "notebook", t: "HR", pos: "left", a: [0, .5], lift: 16 },
+    { g: "cli", x: 20, y: 270, w: 130, d: 90, h: 30, k: "client", icon: "globe", t: "Ứng viên", pos: "left", a: [0, .5], lift: 16 },
+    { g: "cli", x: 20, y: 430, w: 130, d: 90, h: 30, k: "client", icon: "app", t: "Người phỏng vấn", pos: "left", a: [0, .5], lift: 16 },
+    { g: "fe", x: 200, y: 240, w: 130, d: 130, h: 50, k: "core", icon: "notebook", t: "frontend", s: "React 19 · nginx", lift: 30 },
+    { g: "be", x: 400, y: 220, w: 170, d: 170, h: 84, k: "accent", icon: "layers", t: "backend", s: "FastAPI · 87 endpoint", hi: true, lift: 18 },
+    { g: "pg", x: 400, y: 470, w: 170, d: 110, h: 56, k: "data", icon: "volume", t: "PostgreSQL 16", s: "2 CSDL", pos: "below", a: [.5, 1], az: 0, lift: 14 },
+    { g: "run", x: 200, y: 470, w: 130, d: 100, h: 40, k: "core", icon: "code", t: "code-runner", s: "sandbox", pos: "below", a: [.5, 1], az: 0, lift: 14 },
+    { g: "smtp", x: 620, y: 480, w: 120, d: 90, h: 30, k: "ext", icon: "cloud", t: "SMTP", s: "thư mời · kết quả", pos: "below", a: [.5, 1], az: 0, lift: 14 },
+    { g: "lk", x: 400, y: 30, w: 170, d: 100, h: 44, k: "ext", icon: "globe", t: "LiveKit Cloud", s: "WebRTC (SFU)", lift: 16 },
+    { g: "orch", x: 660, y: 60, w: 150, d: 110, h: 64, k: "core", icon: "tuning", t: "orchestrator", s: "FSM", lift: 22 },
+    { g: "agent", x: 860, y: 60, w: 130, d: 110, h: 52, k: "core", icon: "inference", t: "interview-agent", s: "worker giọng nói", lift: 52 },
+    { g: "bridge", x: 660, y: 250, w: 150, d: 110, h: 40, k: "core", icon: "key", t: "ai-services", s: "bridge REST", pos: "below", a: [.5, 1], az: 0, lift: 12 },
+    { g: "tts", x: 860, y: 250, w: 130, d: 100, h: 34, k: "core", icon: "app", t: "TTS", s: "kokoro · VieNeu", pos: "below", a: [.5, 1], az: 0, lift: 12 },
+    { g: "llm", x: 1060, y: 60, w: 120, d: 100, h: 46, k: "ext", icon: "cloud", t: "LLM", s: "OpenRouter", lift: 16 },
+    { g: "stt", x: 1060, y: 250, w: 120, d: 100, h: 46, k: "ext", icon: "cloud", t: "STT", s: "Groq Whisper", pos: "below", a: [.5, 1], az: 0, lift: 12 }],
+   paths: [
+    { g: "cli", d: "M150 155 H175 V280 H200", f: "ans" },
+    { g: "cli", d: "M150 315 H200", f: "ans" },
+    { g: "cli", d: "M150 475 H175 V340 H200", f: "ans" },
+    { g: "fe", d: "M330 305 H400", f: "ans", n: 1 },
+    { g: "pg", d: "M485 390 V470", f: "ans", n: 1 },
+    { g: "run", d: "M430 390 V430 H265 V470", f: "ans", n: 1 },
+    { g: "smtp", d: "M570 370 H600 V525 H620", f: "ans", n: 1 },
+    { g: "bridge", d: "M570 305 H660", f: "syn", n: 1 },
+    { g: "hook", d: "M660 115 H610 V250 H570", f: "syn", n: 1 },
+    { g: "lk", d: "M485 220 V130", f: "syn", n: 1 },
+    { g: "media", d: "M400 80 H85 V110", f: "syn", n: 2 },
+    { g: "lka", d: "M570 45 H925 V60", f: "syn", n: 2 },
+    { g: "ev", d: "M860 115 H810", f: "syn", n: 1 },
+    { g: "tts", d: "M925 170 V250", f: "syn", n: 1 },
+    { g: "stt", d: "M990 110 H1025 V300 H1060", f: "syn", n: 1 },
+    { g: "llm", d: "M735 60 V50 H1120 V60", f: "syn", n: 1 }],
+   steps: [
+    { on: ["cli", "fe"], p: ["cli", "fe"] },
+    { on: ["be", "pg", "run", "smtp"], p: ["pg", "run", "smtp"] },
+    { on: ["orch", "agent", "bridge", "tts", "zone"], p: ["bridge", "hook", "ev", "tts"] },
+    { on: ["lk", "llm", "stt", "cli"], p: ["lk", "media", "lka", "stt", "llm"] },
+    { on: ["cli", "fe", "be", "pg", "run", "smtp"], p: ["cli", "fe", "pg", "run", "smtp"] }] },
+
+  turn: { W: 980, H: 560, rx: 52, rz: -4, k: .58, ox: 36, oy: 0, sway: 3, blocks: [
+    { g: "cand", x: 20, y: 200, w: 120, d: 100, h: 32, k: "client", icon: "globe", t: "Ứng viên", pos: "left", a: [0, .5], lift: 14 },
+    { g: "lk", x: 190, y: 200, w: 120, d: 100, h: 40, k: "ext", icon: "globe", t: "LiveKit", s: "WebRTC", lift: 18 },
+    { g: "worker", x: 370, y: 180, w: 150, d: 140, h: 64, k: "core", icon: "inference", t: "Worker", s: "VAD · chốt lượt · ASR fix", lift: 50 },
+    { g: "orch", x: 600, y: 180, w: 150, d: 140, h: 76, k: "accent", icon: "tuning", t: "Orchestrator", s: "FSM quyết định", hi: true, lift: 16 },
+    { g: "tts", x: 170, y: 420, w: 150, d: 100, h: 40, k: "core", icon: "app", t: "TTS", s: "kokoro · VieNeu", pos: "below", a: [.5, 1], az: 0, lift: 12 },
+    { g: "stt", x: 370, y: 420, w: 150, d: 100, h: 46, k: "ext", icon: "cloud", t: "STT", s: "Groq Whisper", pos: "below", a: [.5, 1], az: 0, lift: 12 },
+    { g: "core", x: 600, y: 420, w: 150, d: 100, h: 40, k: "core", icon: "shield", t: "LiveInterview", s: "sinh câu · Guard", pos: "below", a: [.5, 1], az: 0, lift: 12 },
+    { g: "llm", x: 830, y: 420, w: 130, d: 100, h: 46, k: "ext", icon: "cloud", t: "LLM", s: "gemma-4-31b-it", pos: "below", a: [.5, 1], az: 0, lift: 12 }],
+   paths: [
+    { g: "a", d: "M140 240 H190", f: "ans", n: 1 },
+    { g: "b", d: "M310 240 H370", f: "ans", n: 1 },
+    { g: "stt", d: "M445 320 V420", f: "ans", n: 1 },
+    { g: "spoke", d: "M520 230 H600", f: "ans", n: 1 },
+    { g: "core", d: "M675 320 V420", f: "ans", n: 1 },
+    { g: "llm", d: "M750 470 H830", f: "ans", n: 1 },
+    { g: "say", d: "M600 280 H520", f: "syn", n: 1 },
+    { g: "tts", d: "M370 300 H345 V470 H320", f: "syn", n: 1 },
+    { g: "back", d: "M245 420 V300", f: "syn", n: 1 },
+    { g: "back", d: "M190 270 H140", f: "syn", n: 1 }],
+   steps: [
+    { on: ["cand", "lk", "worker"], p: ["a", "b"] },
+    { on: ["worker", "stt"], p: ["stt"] },
+    { on: ["worker"] },
+    { on: ["worker", "orch"], p: ["spoke"] },
+    { on: ["orch", "core", "llm"], p: ["core", "llm"] },
+    { on: ["orch", "worker", "tts", "lk", "cand"], p: ["say", "tts", "back"] }] },
+} satisfies Record<string, SceneDef>;
