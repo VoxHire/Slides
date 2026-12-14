@@ -67,16 +67,16 @@ function Cover() {
 
 function Agenda() {
   const parts: [string, string, string[]][] = [
-    ["01", "Tổng quan", ["Bối cảnh và bài toán", "Khảo sát giải pháp hiện có", "Mục tiêu, phạm vi"]],
-    ["02", "Cơ sở lý thuyết", ["LLM, đầu ra có cấu trúc", "Đa tác tử, máy trạng thái", "Giọng nói, WebRTC, thị giác máy tính"]],
-    ["03", "Phân tích yêu cầu", ["Tác nhân, use case", "Quy trình tuyển dụng 3 vòng"]],
-    ["04", "Thiết kế hệ thống", ["Kiến trúc, dữ liệu", "Tầng AI: Orchestrator, phỏng vấn, chấm điểm", "OA, giám sát, bảo mật"]],
-    ["05", "Cài đặt & kết quả", ["Công nghệ, triển khai", "Giao diện HR, ứng viên, báo cáo"]],
-    ["06", "Đánh giá & kết luận", ["Kiểm thử, đo chất lượng AI", "Độ trễ, chi phí, giám sát", "Hạn chế, hướng phát triển"]],
+    ["01", "Tổng quan", ["Bối cảnh và bài toán", "Các giải pháp hiện có", "Mục tiêu và phạm vi"]],
+    ["02", "Cơ sở lý thuyết", ["LLM và đầu ra có cấu trúc", "Hệ đa tác tử, máy trạng thái", "Giọng nói, WebRTC, thị giác máy tính"]],
+    ["03", "Phân tích yêu cầu", ["Tác nhân và use case", "Quy trình tuyển dụng 3 vòng"]],
+    ["04", "Thiết kế hệ thống", ["Kiến trúc và dữ liệu", "Tầng AI: điều phối, phỏng vấn, chấm điểm", "Bài OA, giám sát, bảo mật"]],
+    ["05", "Cài đặt và kết quả", ["Công nghệ và triển khai", "Giao diện HR, ứng viên, báo cáo"]],
+    ["06", "Đánh giá và kết luận", ["Kiểm thử, chất lượng AI", "Độ trễ, chi phí, giám sát", "Hạn chế và hướng phát triển"]],
   ];
   return (
     <Page>
-      <Head title="Nội dung trình bày" section="AGENDA" />
+      <Head title="Nội dung trình bày" section="MỞ ĐẦU" />
       <Body>
         <div className="agenda">
           {parts.map(([n, t, items]) => (
@@ -94,14 +94,14 @@ function Agenda() {
 
 function Problem() {
   const pains: [IconName, string, string][] = [
-    ["chart", "Khối lượng lớn", "Hàng trăm hồ sơ cho một vị trí; vòng sàng lọc chiếm phần lớn thời gian."],
-    ["notebook", "Đọc hồ sơ thủ công", "HR đọc từng CV, đối chiếu với JD bằng tay."],
-    ["tuning", "Thiếu nhất quán", "Phỏng vấn có cấu trúc dự báo tốt hơn nhưng khó giữ trên nhiều ứng viên."],
-    ["layers", "Chấm và tổng hợp tay", "Chấm bài, ghi nhận xét và gom kết quả mỗi vòng đều làm thủ công."],
+    ["chart", "Khối lượng lớn", "Mỗi vị trí có hàng trăm hồ sơ; phần lớn thời gian của HR dồn vào vòng sàng lọc."],
+    ["notebook", "Đọc CV thủ công", "HR phải đọc từng CV và tự đối chiếu với mô tả công việc."],
+    ["tuning", "Khó chấm đồng đều", "Phỏng vấn có cấu trúc dự báo tốt hơn, nhưng khó duy trì khi có nhiều ứng viên."],
+    ["layers", "Tổng hợp thủ công", "Chấm bài, viết nhận xét và tổng hợp kết quả từng vòng đều làm bằng tay."],
   ];
   return (
     <Page>
-      <Head title="Bối cảnh & bài toán" section="TỔNG QUAN" lead="Vòng sàng lọc là điểm nghẽn của tuyển dụng kỹ thuật: tốn thời gian, làm tay và khó nhất quán." />
+      <Head title="Bối cảnh và bài toán" section="TỔNG QUAN" lead="Vòng sàng lọc hiện vẫn dựa vào sức người, nên chậm và khó giữ chất lượng đồng đều." />
       <Body>
         <Row>
           {pains.map(([ic, t, d], i) => (
@@ -113,29 +113,29 @@ function Problem() {
           ))}
         </Row>
         <In at={2} className="gn-glass kpis">
-          <div className="kpi"><b>39 ngày</b><span>trung vị để lấp một vị trí không thuộc cấp điều hành (SHRM 2026)</span></div>
-          <div className="kpi"><b>~7,4 giây</b><span>cho lần đọc đầu tiên một CV (Ladders 2018, eye-tracking)</span></div>
+          <div className="kpi"><b>39 ngày</b><span>trung vị để tuyển một vị trí không quản lý (SHRM, 2026)</span></div>
+          <div className="kpi"><b>~7,4 giây</b><span>để đọc lướt một CV ở lần đầu (Ladders, 2018)</span></div>
         </In>
-        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Cơ hội: LLM + nhận dạng và tổng hợp tiếng nói đủ tốt để AI tự phỏng vấn ứng viên đúng giờ hẹn. Thách thức: ảo giác, thiên lệch, độ trễ.</p></In>
+        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Cơ hội: LLM cùng công nghệ nhận dạng và tổng hợp tiếng nói đã đủ tốt để AI phỏng vấn ứng viên đúng giờ hẹn. Thách thức: AI có thể bịa, thiên lệch và phản hồi chậm.</p></In>
       </Body>
     </Page>
   );
 }
 
 function Survey() {
-  const Y = <span className="ok">Có</span>, N = <span className="no">Không</span>, U = <span className="no">không nêu</span>;
+  const Y = <span className="ok">Có</span>, N = <span className="no">Không</span>, U = <span className="no">Không nêu</span>;
   const rows: [string, ReactNode[], string][] = [
-    ["Phỏng vấn AI bằng giọng nói", [Y, Y, N, Y], "Có, Việt + Anh"],
+    ["Phỏng vấn AI bằng giọng nói", [Y, Y, N, Y], "Có, tiếng Việt và Anh"],
     ["Bài lập trình chấm tự động", [Y, Y, Y, U], "Có, 4 ngôn ngữ"],
-    ["Phỏng vấn trực tiếp với người", [Y, Y, Y, U], "Hội đồng ≤ 4 người"],
-    ["Nhiều vòng, có cổng duyệt HR", [U, U, U, U], "3 vòng"],
-    ["Báo cáo có dẫn chứng", [Y, Y, <span className="ok">Theo tiêu chí</span>, Y], "Trích dẫn kiểm bằng mã"],
+    ["Phỏng vấn trực tiếp với người", [Y, Y, Y, U], "Hội đồng tối đa 4 người"],
+    ["Nhiều vòng, HR duyệt từng vòng", [U, U, U, U], "Có, 3 vòng"],
+    ["Báo cáo có dẫn chứng", [Y, Y, <span className="ok">Theo tiêu chí</span>, Y], "Trích dẫn được kiểm chứng"],
     ["Hỗ trợ tiếng Việt", [U, U, U, U], "Có"],
-    ["Tự triển khai, kiểm soát mô hình", [N, N, N, N], "Có"],
+    ["Tự triển khai, chủ động chọn mô hình", [N, N, N, N], "Có"],
   ];
   return (
     <Page>
-      <Head title="Khảo sát giải pháp hiện có" section="TỔNG QUAN" lead="AI phỏng vấn bằng giọng nói đã thành xu hướng, nhưng đều là dịch vụ đóng, không nêu tiếng Việt." />
+      <Head title="Các giải pháp hiện có" section="TỔNG QUAN" lead="Các sản phẩm AI phỏng vấn đều là dịch vụ đóng và không công bố hỗ trợ tiếng Việt." />
       <Body>
         <div className="gn-glass gn-pad" style={{ padding: "14px 22px" }}>
           <table className="tbl cmp">
@@ -147,7 +147,7 @@ function Survey() {
             </tbody>
           </table>
         </div>
-        <Band>Khoảng trống VoxHire lấp: tự triển khai, hội thoại Việt – Anh, bộ chấm minh bạch, mọi trích dẫn được kiểm chứng bằng mã.</Band>
+        <Band>VoxHire hướng tới phần còn trống: tự triển khai được, phỏng vấn bằng tiếng Việt, cách chấm minh bạch và mọi trích dẫn đều được kiểm chứng.</Band>
       </Body>
     </Page>
   );
@@ -156,31 +156,31 @@ function Survey() {
 function Goals() {
   return (
     <Page>
-      <Head title="Mục tiêu & phạm vi" section="TỔNG QUAN" lead="Mỗi hồ sơ ứng viên đi qua ba vòng; AI làm phần lặp lại, HR giữ mọi quyết định." />
+      <Head title="Mục tiêu và phạm vi" section="TỔNG QUAN" lead="Mỗi hồ sơ đi qua ba vòng; AI đảm nhận phần việc lặp lại, còn quyền quyết định luôn thuộc về HR." />
       <Body>
         <Row grow>
-          <Card at={1} icon="chart" eyebrow="MỤC TIÊU" title="Hệ thống cần làm được">
+          <Card at={1} icon="chart" eyebrow="MỤC TIÊU" title="Cần làm được">
             <ul className="list sm">
-              <li>HR tạo hồ sơ từ <b>CV + JD + yêu cầu riêng</b>; hệ thống sinh 3 vòng, gửi thư mời kèm lịch <span className="mono">.ics</span>.</li>
-              <li>AI phân tích CV, gợi ý câu hỏi, <b>phỏng vấn bằng giọng nói</b> thời gian thực, chấm có dẫn chứng.</li>
-              <li>Tiếng Việt và tiếng Anh; xử lý im lặng, tắt mic, rời phòng.</li>
-              <li>Chạy ổn định trên hạ tầng khiêm tốn, có dự phòng khi AI lỗi.</li>
+              <li>HR nhập <b>CV, JD và yêu cầu riêng</b>; hệ thống tạo 3 vòng, gửi thư mời kèm tệp lịch <span className="mono">.ics</span>.</li>
+              <li>AI phân tích CV, gợi ý câu hỏi, <b>phỏng vấn bằng giọng nói</b> và chấm điểm có dẫn chứng.</li>
+              <li>Phỏng vấn bằng tiếng Việt, tiếng Anh; xử lý được khi ứng viên im lặng hay rời phòng.</li>
+              <li>Chạy ổn định không cần GPU, có dự phòng khi AI lỗi.</li>
             </ul>
           </Card>
-          <Card at={2} icon="shield" eyebrow="TRONG PHẠM VI" title="Đồ án làm">
+          <Card at={2} icon="shield" eyebrow="TRONG PHẠM VI" title="Đồ án thực hiện">
             <ul className="list sm">
-              <li>1 tài khoản HR; ứng viên, người phỏng vấn vào bằng liên kết có token.</li>
-              <li>Hội đồng ≤ 4 người; lập trình Python, JavaScript, Java, C++.</li>
-              <li>LLM và STT qua API, TTS chạy CPU; 1 máy chủ không GPU.</li>
-              <li>Ghi hình tự xóa sau <b>90 ngày</b>; giám sát gian lận để HR xem lại.</li>
+              <li>Một tài khoản HR; ứng viên và người phỏng vấn tham gia qua liên kết có token.</li>
+              <li>Hội đồng tối đa 4 người; bài lập trình viết bằng Python, JavaScript, Java hoặc C++.</li>
+              <li>LLM và STT dùng qua API, TTS chạy trên CPU; triển khai trên một máy chủ.</li>
+              <li>Video ghi hình tự xóa sau <b>90 ngày</b>; giám sát gian lận để HR xem lại.</li>
             </ul>
           </Card>
-          <Card at={3} icon="layers" eyebrow="NGOÀI PHẠM VI" title="Chưa làm">
+          <Card at={3} icon="layers" eyebrow="NGOÀI PHẠM VI" title="Chưa thực hiện">
             <ul className="list sm">
-              <li>Nhiều doanh nghiệp, nhiều tài khoản HR; tích hợp ATS.</li>
-              <li>Huấn luyện hay tinh chỉnh mô hình, hạ tầng GPU.</li>
-              <li>Sinh đề lập trình bằng LLM cho buổi thật.</li>
-              <li>Tự kết luận gian lận, tự loại ứng viên.</li>
+              <li>Phục vụ nhiều doanh nghiệp, nhiều tài khoản HR; kết nối với hệ thống ATS.</li>
+              <li>Huấn luyện hoặc tinh chỉnh mô hình; hạ tầng GPU riêng.</li>
+              <li>Dùng LLM sinh đề lập trình cho buổi thi thật.</li>
+              <li>Để AI tự kết luận gian lận hoặc tự loại ứng viên.</li>
             </ul>
           </Card>
         </Row>
@@ -194,16 +194,16 @@ function Goals() {
 
 function Theory() {
   const items: [IconName, string, string][] = [
-    ["inference", "LLM & đầu ra có cấu trúc", "Gọi LLM qua API, streaming để cắt lời gọi chậm. Mọi lời gọi dùng schema mode, lược đồ sinh từ Pydantic."],
-    ["tuning", "Đa tác tử & FSM", "Buổi sàng lọc là FSM 10 trạng thái, hàm chuyển thuần. LangGraph lưu checkpoint vào PostgreSQL sau mỗi bước."],
-    ["app", "Giọng nói cascade", "STT → LLM → TTS: có văn bản để kiểm duyệt trước khi nói và transcript để chấm. Silero VAD, Whisper, Kokoro."],
-    ["globe", "WebRTC & LiveKit", "SFU chỉ chuyển tiếp, mỗi người gửi một luồng. Backend tạo phòng, ký JWT; media đi thẳng trình duyệt ↔ LiveKit."],
-    ["chart", "LLM-as-a-judge", "Chấm tuyệt đối theo rubric có mốc, nhiệt độ 0. Kiểm thiên kiến bằng phép thử đổi tên, giới tính, vùng miền."],
-    ["shield", "Thị giác máy tính", "MediaPipe Face Landmarker ước lượng hướng đầu, mắt; BlazeFace đếm mặt; EfficientDet-Lite tìm điện thoại."],
+    ["inference", "Đầu ra có cấu trúc", "Gọi LLM qua API ở chế độ streaming để ngắt kịp lời gọi treo; kết quả theo lược đồ sinh từ Pydantic."],
+    ["tuning", "Máy trạng thái", "Buổi sàng lọc là máy trạng thái 10 trạng thái; cùng chuỗi sự kiện luôn cho cùng một kết quả."],
+    ["app", "Chuỗi xử lý giọng nói", "STT → LLM → TTS giữ lại văn bản, nhờ đó duyệt được câu hỏi trước khi phát và có transcript để chấm."],
+    ["globe", "WebRTC và LiveKit", "SFU chỉ chuyển tiếp, mỗi người gửi một luồng; âm thanh, hình ảnh đi thẳng giữa trình duyệt và LiveKit."],
+    ["chart", "LLM làm giám khảo", "Chấm theo thang có mô tả từng mức, nhiệt độ 0; kiểm tra thiên lệch bằng cách đổi tên, giới tính, vùng miền."],
+    ["shield", "Thị giác máy tính", "Face Landmarker ước lượng hướng đầu và mắt, BlazeFace đếm khuôn mặt, EfficientDet-Lite tìm điện thoại."],
   ];
   return (
     <Page>
-      <Head title="Cơ sở lý thuyết" section="CHƯƠNG 2" lead="Sáu nhóm kiến thức nền mà các quyết định thiết kế của VoxHire dựa vào." />
+      <Head title="Cơ sở lý thuyết" section="CHƯƠNG 2" lead="Sáu nhóm kiến thức nền làm cơ sở cho các quyết định thiết kế của VoxHire." />
       <Body>
         <div className="grid3">
           {items.map(([ic, t, d], i) => (
@@ -213,7 +213,7 @@ function Theory() {
             </In>
           ))}
         </div>
-        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Vì sao FSM + LLM: thời gian cần chính xác từng giây và luồng phải kiểm thử được, nên mã quyết luồng, LLM chỉ sinh ngôn ngữ.</p></In>
+        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Kết hợp máy trạng thái với LLM vì thời gian cần chính xác đến từng giây và luồng phải kiểm thử được: mã điều khiển luồng, LLM chỉ lo phần ngôn ngữ.</p></In>
       </Body>
     </Page>
   );
@@ -224,38 +224,38 @@ function Theory() {
 function Requirements() {
   return (
     <Page>
-      <Head title="Phân tích yêu cầu" section="CHƯƠNG 3" lead="Sáu tác nhân, 38 use case trong 12 gói; năm use case cốt lõi được đặc tả đầy đủ." />
+      <Head title="Phân tích yêu cầu" section="CHƯƠNG 3" lead="6 tác nhân, 38 use case trong 12 gói; 5 use case cốt lõi được đặc tả chi tiết." />
       <Body>
         <div className="gn-glass kpis" style={{ flex: "none" }}>
           <div className="kpi"><b>6</b><span>tác nhân</span></div>
-          <div className="kpi"><b>38</b><span>use case · 12 gói</span></div>
+          <div className="kpi"><b>38</b><span>use case trong 12 gói</span></div>
           <div className="kpi"><b>54</b><span>yêu cầu chức năng</span></div>
           <div className="kpi"><b>15</b><span>yêu cầu phi chức năng</span></div>
         </div>
         <Row grow>
-          <Card at={1} icon="app" eyebrow="TÁC NHÂN" title="Ai tương tác với hệ thống">
+          <Card at={1} icon="app" eyebrow="TÁC NHÂN" title="Ai sử dụng hệ thống">
             <ul className="list sm">
               <li><b>HR</b>: người dùng duy nhất có tài khoản.</li>
               <li><b>Ứng viên</b>, <b>người phỏng vấn</b>: vào bằng liên kết có token.</li>
               <li><b>AI phỏng vấn</b>: Orchestrator, worker giọng nói, bộ chấm.</li>
-              <li><b>Tác vụ nền</b> (mỗi 30 s) và <b>dịch vụ thư</b>.</li>
+              <li><b>Tác vụ nền</b> (mỗi 30 giây) và <b>dịch vụ gửi thư</b>.</li>
             </ul>
           </Card>
           <Card at={2} icon="notebook" eyebrow="USE CASE CỐT LÕI" title="Năm luồng chính">
             <ul className="list sm">
               <li>UC04 Tạo hồ sơ ứng viên</li>
-              <li>UC13 Gửi lời mời vòng</li>
+              <li>UC13 Gửi lời mời tham gia vòng</li>
               <li>UC21 Làm bài OA</li>
-              <li>UC24 Sàng lọc AI bằng giọng nói</li>
+              <li>UC24 Sàng lọc bằng AI giọng nói</li>
               <li>UC31 Đánh giá vòng</li>
             </ul>
           </Card>
-          <Card at={3} icon="shield" eyebrow="PHI CHỨC NĂNG" title="Ràng buộc có số">
+          <Card at={3} icon="shield" eyebrow="PHI CHỨC NĂNG" title="Ràng buộc chính">
             <ul className="list sm">
-              <li>JWT theo phạm vi: HR 7 ngày, ứng viên 45, người PV 2.</li>
-              <li>Sandbox: 2.000 ms, 256 MB mỗi test; mã ≤ 64 KB.</li>
-              <li>Ghi hình xóa sau 90 ngày; UI song ngữ Việt – Anh.</li>
-              <li>Câu hỏi phụ trong ~6 s, quá hạn thì dự phòng.</li>
+              <li>Token theo vai trò: HR 7 ngày, ứng viên 45 ngày, người phỏng vấn 2 ngày.</li>
+              <li>Mỗi test tối đa 2.000 ms, 256 MB; mã nguồn tối đa 64 KB.</li>
+              <li>Video xóa sau 90 ngày; giao diện song ngữ Việt – Anh.</li>
+              <li>Câu hỏi phụ quá 6 giây thì dùng câu dự phòng.</li>
             </ul>
           </Card>
         </Row>
@@ -267,41 +267,41 @@ function Requirements() {
 function Rounds() {
   return (
     <Page>
-      <Head title="Quy trình tuyển dụng 3 vòng" section="NGHIỆP VỤ" lead="Lưu hồ sơ là có ngay ba vòng mặc định; vòng sau chỉ mở khi HR đánh giá Đạt vòng trước." />
+      <Head title="Quy trình tuyển dụng 3 vòng" section="NGHIỆP VỤ" lead="Khi lưu hồ sơ, hệ thống tạo sẵn ba vòng; vòng sau chỉ mở khi HR đánh giá Đạt ở vòng trước." />
       <Body>
         <div className="rounds">
           <In at={1} as="article" className="gn-glass round">
             <span className="tag">VÒNG 1 · OA</span>
             <h3>Bài đánh giá trực tuyến</h3>
-            <span className="who">Ứng viên tự làm · chấm hoàn toàn tự động</span>
+            <span className="who">Ứng viên tự làm, hệ thống chấm tự động</span>
             <ul className="list sm">
-              <li>60 phút: 15' trắc nghiệm + 45' lập trình, trọng số 40/60.</li>
-              <li>Python, JavaScript, Java, C++ chạy trong sandbox.</li>
-              <li>Đồng hồ do máy chủ giữ; tự nộp khi hết giờ.</li>
+              <li>60 phút gồm 15 phút trắc nghiệm và 45 phút lập trình, trọng số 40/60.</li>
+              <li>Bài lập trình viết bằng Python, JavaScript, Java hoặc C++, chạy trong sandbox.</li>
+              <li>Đồng hồ do máy chủ giữ; hết giờ hệ thống tự nộp bài.</li>
             </ul>
           </In>
           <In at={2} as="article" className="gn-glass round ai">
             <span className="tag">VÒNG 2 · AI</span>
             <h3>Phỏng vấn sàng lọc</h3>
-            <span className="who">AI dẫn bằng giọng nói (hoặc người dẫn)</span>
+            <span className="who">AI phỏng vấn bằng giọng nói (hoặc do người dẫn)</span>
             <ul className="list sm">
-              <li>30 phút, câu hỏi do HR duyệt, AI hỏi thêm ≤ 3 câu.</li>
-              <li>HR nghe ẩn, thêm tối đa 5 câu cho AI đọc.</li>
-              <li>Báo cáo 5 tiêu chí, trích dẫn gắn thời điểm ghi hình.</li>
+              <li>30 phút với bộ câu hỏi HR đã duyệt; AI hỏi thêm tối đa 3 câu.</li>
+              <li>HR có thể nghe ẩn và gửi thêm tối đa 5 câu để AI đọc nguyên văn.</li>
+              <li>Báo cáo theo 5 tiêu chí; mỗi trích dẫn mở được đúng đoạn ghi hình.</li>
             </ul>
           </In>
           <In at={3} as="article" className="gn-glass round">
             <span className="tag">VÒNG 3 · HỘI ĐỒNG</span>
             <h3>Phỏng vấn trực tiếp</h3>
-            <span className="who">≤ 4 người phỏng vấn + 2 quan sát viên ẩn</span>
+            <span className="who">Tối đa 4 người phỏng vấn và 2 quan sát viên ẩn</span>
             <ul className="list sm">
-              <li>Gọi video theo trạm Hỏi đáp / Lập trình, sổ tay chung.</li>
-              <li>Mỗi người nộp phiếu 4 tiêu chí, thang 1–5.</li>
-              <li>Điểm vòng = round(20 × trung bình phiếu).</li>
+              <li>Gọi video theo hai trạm Hỏi đáp và Lập trình, có sổ tay dùng chung.</li>
+              <li>Mỗi người nộp phiếu 4 tiêu chí, thang 1–5, kèm khuyến nghị.</li>
+              <li>Điểm vòng = round(20 × điểm trung bình các phiếu).</li>
             </ul>
           </In>
         </div>
-        <In at={4} className="gn-mint gn-band"><i className="dot" /><p className="txt">Sau mỗi vòng HR chọn Đạt / Không đạt / Giữ lại; cuối cùng Hoàn tất với Tuyển hoặc Từ chối. Thư kết quả không chứa điểm hay nội dung do AI sinh.</p></In>
+        <In at={4} className="gn-mint gn-band"><i className="dot" /><p className="txt">Sau mỗi vòng, HR chọn Đạt, Không đạt hoặc Giữ lại; cuối cùng chốt Tuyển hoặc Từ chối. Thư kết quả gửi ứng viên không kèm điểm số hay nội dung do AI viết.</p></In>
       </Body>
     </Page>
   );
@@ -312,22 +312,22 @@ function Rounds() {
 function Architecture() {
   return (
     <Page>
-      <Head title="Kiến trúc tổng thể" section="THIẾT KẾ" lead="Năm dịch vụ lõi đủ chạy trọn quy trình; stack AI bật thêm và có thể tắt mà hệ thống vẫn chạy." />
+      <Head title="Kiến trúc tổng thể" section="THIẾT KẾ" lead="Năm dịch vụ lõi đã đủ chạy trọn quy trình; phần AI là lớp bổ sung, tắt đi hệ thống vẫn hoạt động." />
       <Body>
         <Scene3D def={SCENES.arch} flows={["all", "all", "ans", "syn", "syn", "ans"]} style={{ height: 372 }}
-          label="Sơ đồ 3D: HR, ứng viên, người phỏng vấn vào qua frontend; backend nối PostgreSQL, code-runner, SMTP và LiveKit; stack AI gồm orchestrator, interview-agent, ai-services, TTS, gọi LLM qua OpenRouter và STT qua Groq." />
+          label="Sơ đồ 3D: HR, ứng viên, người phỏng vấn vào qua frontend; backend nối PostgreSQL, code-runner, SMTP và LiveKit; tầng AI gồm orchestrator, interview-agent, ai-services, TTS, gọi LLM qua OpenRouter và STT qua Groq." />
         <div className="cap-row">
           <Caption items={[
-            { t: "Toàn cảnh", d: "Monorepo, mỗi dịch vụ một container, chạy chung một docker-compose.yml trên máy phát triển và máy chủ. Các bước sau đi qua từng khối." },
-            { t: "Một cửa vào", d: <>Người dùng chỉ gặp <code>frontend</code>: nginx phục vụ SPA và chuyển <code>/api</code> tới backend, cùng một origin nên không cần CORS.</> },
-            { t: "Lõi nghiệp vụ", d: <>Backend FastAPI 4 tầng, 87 endpoint, 16 bảng. Hàng đợi nằm trong PostgreSQL, không cần Kafka hay Redis; <code>code-runner</code> không có Internet.</> },
-            { t: "Stack AI", d: <>Orchestrator giữ FSM buổi sàng lọc, worker là tai và miệng, <code>ai-services</code> là bridge REST. Mỗi kênh gọi có một <code>X-Service-Key</code> riêng; kết quả về backend qua webhook.</> },
-            { t: "Dịch vụ ngoài", d: "LiveKit Cloud cho phòng WebRTC (media đi thẳng trình duyệt ↔ LiveKit), LLM qua OpenRouter, STT qua Groq. Máy chủ không có GPU." },
-            { t: "Tắt AI vẫn chạy", d: "Không có stack AI, vòng sàng lọc chuyển sang chế độ trình duyệt với bộ đánh giá tất định của backend: graceful degradation." },
+            { t: "Toàn cảnh", d: "Mã nguồn nằm chung một repo, mỗi dịch vụ chạy trong một container; máy phát triển và máy chủ dùng chung một tệp docker-compose.yml." },
+            { t: "Một điểm truy cập", d: <>Người dùng chỉ làm việc với <code>frontend</code>: nginx trả giao diện và chuyển các yêu cầu <code>/api</code> sang backend, nên không phát sinh vấn đề CORS.</> },
+            { t: "Lõi nghiệp vụ", d: <>Backend FastAPI gồm 4 tầng, 87 endpoint, 16 bảng. Hàng đợi lưu ngay trong PostgreSQL nên không cần Kafka hay Redis; <code>code-runner</code> không có Internet.</> },
+            { t: "Tầng AI", d: <>Orchestrator điều khiển buổi sàng lọc, worker lo việc nghe và nói, <code>ai-services</code> là cầu nối REST. Mỗi kênh gọi có một <code>X-Service-Key</code> riêng; kết quả gửi về backend qua webhook.</> },
+            { t: "Dịch vụ bên ngoài", d: "LiveKit Cloud cho phòng gọi WebRTC (âm thanh, hình ảnh đi thẳng giữa trình duyệt và LiveKit), LLM qua OpenRouter, STT qua Groq. Máy chủ không cần GPU." },
+            { t: "Khi tắt AI", d: "Nếu tắt toàn bộ tầng AI, vòng sàng lọc chuyển sang trả lời trên trình duyệt và được backend chấm bằng luật cố định." },
           ]} />
           <div className="legend gn-glass">
             <span><i className="sw sw-core" />VoxHire</span><span><i className="sw sw-client" />Người dùng</span><span><i className="sw sw-ext" />Bên ngoài</span>
-            <span><i className="ln" />Nghiệp vụ</span><span><i className="ln syn" />AI · thời gian thực</span><span className="hint">Kéo để xoay</span>
+            <span><i className="ln" />Nghiệp vụ</span><span><i className="ln syn" />AI, thời gian thực</span><span className="hint">Kéo để xoay</span>
           </div>
         </div>
       </Body>
@@ -338,32 +338,32 @@ function Architecture() {
 function Data() {
   return (
     <Page>
-      <Head title="Backend, frontend & dữ liệu" section="THIẾT KẾ" lead="Backend là nơi kiểm tra cuối cho mọi quyền và trạng thái; dữ liệu AI tách sang CSDL riêng." />
+      <Head title="Backend, frontend và dữ liệu" section="THIẾT KẾ" lead="Backend là chốt kiểm tra cuối mọi quyền và trạng thái; tầng AI có cơ sở dữ liệu riêng." />
       <Body>
         <Row grow>
-          <Card at={1} icon="layers" eyebrow="BACKEND · FASTAPI" title="Bốn tầng">
+          <Card at={1} icon="layers" eyebrow="BACKEND · FASTAPI" title="Kiến trúc 4 tầng">
             <ul className="list sm">
-              <li><span className="mono">routes/</span> chia theo đối tượng: <span className="mono">hr</span>, <span className="mono">candidate</span>, <span className="mono">room</span>.</li>
-              <li>Nghiệp vụ → <span className="mono">entities/</span> (16 bảng) → <span className="mono">db.py</span>.</li>
-              <li>Khóa dòng theo thứ tự cố định: hồ sơ trước, vòng sau.</li>
-              <li>Gọi ra ngoài chỉ sau commit; <span className="mono">sweeper_loop</span> mỗi 30 s.</li>
-              <li>Đẩy sự kiện cho HR bằng SSE.</li>
+              <li><span className="mono">routes/</span> chia theo đối tượng sử dụng: <span className="mono">hr</span>, <span className="mono">candidate</span>, <span className="mono">room</span>.</li>
+              <li>Tầng nghiệp vụ → <span className="mono">entities/</span> (16 bảng) → <span className="mono">db.py</span>.</li>
+              <li>Khóa bản ghi theo thứ tự cố định để tránh deadlock.</li>
+              <li>Chỉ gọi dịch vụ ngoài sau khi commit; tác vụ nền quét mỗi 30 giây.</li>
+              <li>Cập nhật trạng thái cho HR theo thời gian thực bằng SSE.</li>
             </ul>
           </Card>
-          <Card at={2} icon="notebook" eyebrow="FRONTEND · REACT 19" title="Ba vai, một SPA">
+          <Card at={2} icon="notebook" eyebrow="FRONTEND · REACT 19" title="Một ứng dụng, ba vai trò">
             <ul className="list sm">
-              <li>Thư mục theo vai: <span className="mono">hr/</span>, <span className="mono">candidate/</span>, <span className="mono">interviewer/</span>; lazy loading.</li>
-              <li>Monaco Editor cho bài lập trình.</li>
-              <li>Sổ tay vòng 3 đồng bộ bằng Yjs qua kênh dữ liệu LiveKit.</li>
-              <li>i18n tự viết, dịch cả 127 mã lỗi.</li>
+              <li>Mã chia theo vai trò <span className="mono">hr/</span>, <span className="mono">candidate/</span>, <span className="mono">interviewer/</span>; trang nào cần mới tải.</li>
+              <li>Trình soạn thảo Monaco cho bài lập trình.</li>
+              <li>Sổ tay vòng 3 đồng bộ bằng Yjs qua kênh dữ liệu của LiveKit.</li>
+              <li>Tự xây dựng phần đa ngôn ngữ, dịch cả 127 mã lỗi.</li>
             </ul>
           </Card>
-          <Card at={3} icon="volume" eyebrow="POSTGRESQL 16" title="Hai CSDL">
+          <Card at={3} icon="volume" eyebrow="POSTGRESQL 16" title="Hai cơ sở dữ liệu">
             <ul className="list sm">
-              <li><span className="mono">voxhire</span>: 16 bảng; trung tâm là <span className="mono">cases</span> (1 hồ sơ) – <span className="mono">sessions</span> (đúng 3 vòng).</li>
-              <li><span className="mono">orchestrator</span>: checkpoint LangGraph, outbox webhook, hàng đợi chấm.</li>
-              <li>Bằng chứng (transcript, ghi hình, phiếu) không xóa dây chuyền.</li>
-              <li>Vòng có 7 trạng thái, từ <span className="mono">draft</span> tới <span className="mono">done</span>.</li>
+              <li><span className="mono">voxhire</span>: 16 bảng, xoay quanh <span className="mono">cases</span> (hồ sơ) và <span className="mono">sessions</span> (mỗi hồ sơ đúng 3 vòng).</li>
+              <li><span className="mono">orchestrator</span>: checkpoint LangGraph, hàng đợi webhook và hàng đợi chấm.</li>
+              <li>Bằng chứng (transcript, ghi hình, phiếu chấm) không bị xóa theo hồ sơ.</li>
+              <li>Mỗi vòng có 7 trạng thái, từ <span className="mono">draft</span> đến <span className="mono">done</span>.</li>
             </ul>
           </Card>
         </Row>
@@ -374,19 +374,19 @@ function Data() {
 
 function Agents() {
   const rows: [string, string, string][] = [
-    ["Planning Agent", "Phân tích CV ↔ JD (≤ 12 kỹ năng) và gợi ý câu hỏi: 3 kỹ thuật + 2 hành vi", "HR soạn và duyệt câu; câu trích CV bịa bị mã loại"],
-    ["Interview Agent", "Orchestrator (FSM) + LiveInterview (hỏi thêm) + worker LiveKit (nghe, nói)", "Mã quyết khi nào hỏi, hỏi câu nào, kết thúc"],
-    ["Code Assignment Agent", "Ngân hàng 30 bài đã kiểm định + code-runner + bộ chấm OA", "Không sinh đề bằng LLM; điểm hoàn toàn bằng test"],
-    ["Inspector Agent", "Chấm sau buổi trên gói bằng chứng, 5 tiêu chí", "Điểm tổng, kết luận, trích dẫn do mã tính và kiểm"],
-    ["Mới: Guard, ASR fix", "Kiểm duyệt câu hỏi trước khi phát; sửa thuật ngữ tiếng Việt", "Luật cứng chạy trước, LLM sau"],
+    ["Planning Agent", "Phân tích CV theo JD, gợi ý 3 câu kỹ thuật và 2 câu hành vi", "HR duyệt câu hỏi; trích dẫn CV bịa bị loại"],
+    ["Interview Agent", "Orchestrator, LiveInterview (hỏi thêm), worker LiveKit (nghe, nói)", "Khi nào hỏi, hỏi câu nào, khi nào kết thúc"],
+    ["Code Assignment Agent", "Kho 30 bài đã kiểm định, code-runner, bộ chấm OA", "Không dùng LLM sinh đề; điểm dựa hoàn toàn vào test"],
+    ["Inspector Agent", "Chấm sau buổi trên gói bằng chứng, theo 5 tiêu chí", "Điểm tổng, kết luận, kiểm tra trích dẫn"],
+    ["Bổ sung: Guard, ASR fix", "Guard duyệt câu trước khi phát; ASR fix sửa thuật ngữ nghe sai", "Luật cố định chạy trước, LLM sau"],
   ];
   return (
     <Page>
-      <Head title="Từ 4 tác tử tới hệ đa tác tử thực tế" section="TẦNG AI" lead="Mỗi vai trò ban đầu được tách thành phần LLM làm và phần mã kiểm soát." />
+      <Head title="Từ 4 tác tử đến hệ đa tác tử thực tế" section="TẦNG AI" lead="Khi đưa vào thực tế, mỗi vai trò được tách làm hai: phần giao cho LLM và phần do mã kiểm soát." />
       <Body>
         <div className="gn-glass gn-pad" style={{ padding: "12px 22px" }}>
           <table className="tbl">
-            <thead><tr><th style={{ width: 220 }}>Vai trò</th><th>Hiện thực</th><th style={{ width: 330 }}>Phần mã giữ</th></tr></thead>
+            <thead><tr><th style={{ width: 220 }}>Vai trò ban đầu</th><th>Cách hiện thực</th><th style={{ width: 330 }}>Phần do mã kiểm soát</th></tr></thead>
             <tbody>{rows.map(([a, b, c]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>)}</tbody>
           </table>
         </div>
@@ -394,7 +394,7 @@ function Agents() {
           <span className="gn-eyebrow">MÔ HÌNH</span>
           {["gemma-4-31b-it · mọi tác tử", "minimax-m3 · dự phòng", "whisper-large-v3 · STT", "kokoro · VieNeu · gTTS"].map((c) => <span key={c} className="gn-chip">{c}</span>)}
         </div>
-        <Band>LLM không bao giờ trực tiếp quyết định một trạng thái nghiệp vụ.</Band>
+        <Band>LLM không bao giờ trực tiếp quyết định trạng thái nghiệp vụ.</Band>
       </Body>
     </Page>
   );
@@ -403,7 +403,7 @@ function Agents() {
 function Orchestrator() {
   return (
     <Page>
-      <Head title="Orchestrator: máy trạng thái buổi sàng lọc" section="TẦNG AI" lead="Mọi sự kiện đi qua một hàm chuyển thuần, nên cả vòng đời buổi kiểm thử được." />
+      <Head title="Orchestrator: điều phối buổi sàng lọc" section="TẦNG AI" lead="Mọi sự kiện đi qua một hàm chuyển trạng thái thuần, nên kiểm thử trọn một buổi chỉ mất vài giây." />
       <Body>
         <Row grow>
           <article className="gn-glass gn-pad card" style={{ flex: 1.35 }}>
@@ -414,29 +414,29 @@ function Orchestrator() {
               ))}
             </div>
             <div className="fsm side">
-              <span className="lbl">Nhánh phụ</span>
+              <span className="lbl">Ngoài ra</span>
               {["disconnected", "awaiting_hr", "failed", "canceled"].map((s) => <span key={s} className="st">{s}</span>)}
             </div>
-            <div className="gn-eyebrow" style={{ marginTop: 6 }}>MỖI SỰ KIỆN</div>
+            <div className="gn-eyebrow" style={{ marginTop: 6 }}>XỬ LÝ MỘT SỰ KIỆN</div>
             <ol className="list sm">
-              <li>Kiểm khóa dịch vụ và quyền gửi loại sự kiện đó.</li>
-              <li>Khóa riêng của buổi: cùng buổi tuần tự, khác buổi song song.</li>
-              <li>Nạp checkpoint LangGraph (<span className="mono">thread_id</span> = mã buổi).</li>
-              <li><span className="mono">transition</span> trả trạng thái mới + danh sách hiệu ứng.</li>
-              <li>Runner gọi tác tử; webhook ghi vào outbox theo <span className="mono">seq</span>.</li>
+              <li>Kiểm tra khóa dịch vụ và quyền gửi sự kiện.</li>
+              <li>Cùng buổi xử lý lần lượt, khác buổi chạy song song.</li>
+              <li>Nạp checkpoint LangGraph theo mã buổi.</li>
+              <li><span className="mono">transition</span> trả về trạng thái mới và các việc cần làm.</li>
+              <li>Gọi tác tử; webhook ghi vào outbox theo thứ tự <span className="mono">seq</span>.</li>
             </ol>
           </article>
-          <Card icon="tuning" eyebrow="TIMINGRULES" title="Luật thời gian trong mã" style={{ flex: 1 }}>
+          <Card icon="tuning" eyebrow="TIMINGRULES" title="Luật thời gian viết bằng mã" style={{ flex: 1 }}>
             <ul className="list sm">
-              <li>Vào sớm ≤ 10 phút; quá 5 phút chưa vào → <span className="mono">awaiting_hr</span>.</li>
-              <li>Im lặng &gt; 30 s sau khi AI nói xong → nhắc.</li>
-              <li>Còn 2 phút → báo; hết giờ khi đang trả lời → cho nói nốt.</li>
-              <li>Rời phòng: đồng hồ dừng, vào lại trong 5 phút thì hỏi lại câu dở.</li>
-              <li>Mất worker 120 s → chờ HR; nhắc sau 24/48/72 giờ, tự hủy sau 14 ngày.</li>
+              <li>Vào sớm tối đa 10 phút; trễ 5 phút chưa vào thì chuyển sang chờ HR.</li>
+              <li>Im lặng quá 30 giây sau khi AI nói xong thì AI nhắc.</li>
+              <li>Còn 2 phút thì báo; hết giờ giữa câu trả lời vẫn cho nói hết.</li>
+              <li>Rời phòng thì dừng đồng hồ; quay lại trong 5 phút, AI hỏi lại câu dở.</li>
+              <li>Mất worker 120 giây thì chờ HR; nhắc sau 24, 48, 72 giờ, tự hủy sau 14 ngày.</li>
             </ul>
           </Card>
         </Row>
-        <Band>AI không tự loại ứng viên: mọi tình huống bất thường dừng ở awaiting_hr để HR chọn tiếp tục, đổi lịch, chấm phần đã có hoặc hủy.</Band>
+        <Band>AI không tự loại ứng viên: mọi tình huống bất thường đều chờ HR chọn tiếp tục, đổi lịch, chấm phần đã có hoặc hủy.</Band>
       </Body>
     </Page>
   );
@@ -445,21 +445,21 @@ function Orchestrator() {
 function VoiceTurn() {
   return (
     <Page>
-      <Head title="Một lượt phỏng vấn bằng giọng nói" section="TẦNG AI" lead="Worker là tai và miệng, Orchestrator là bên duy nhất quyết định nội dung câu AI nói." />
+      <Head title="Một lượt phỏng vấn bằng giọng nói" section="TẦNG AI" lead="Worker đảm nhận việc nghe và nói; còn AI nói gì thì do Orchestrator quyết định." />
       <Body>
         <Row grow>
           <Scene3D def={SCENES.turn} style={{ flex: 1, height: "100%" }}
             label="Sơ đồ 3D: giọng ứng viên qua LiveKit tới worker; worker gọi STT Groq, gửi văn bản cho Orchestrator; LiveInterview sinh câu bằng LLM và Guard; Orchestrator trả câu cho worker đọc bằng TTS." />
           <Steps label="TỪNG BƯỚC" items={[
-            { t: "Nghe", d: "Âm thanh mic đi qua LiveKit tới worker; Silero VAD cắt đoạn có tiếng nói, bỏ tiếng động dưới 0,25 s." },
-            { t: "Nhận dạng", d: <>Whisper trên Groq: <code>whisper-large-v3</code> cho tiếng Việt, bản turbo cho tiếng Anh. Song song nhận dạng lại với từ vựng từ JD, CV.</> },
-            { t: "Chốt lượt", d: "Tiếng Việt: im lặng 1,5 s; tiếng Anh: turn detector đa ngôn ngữ. ASR fix sửa thuật ngữ IT bị nghe sai." },
-            { t: "Gửi Orchestrator", d: <>Sự kiện <code>candidate_spoke</code> vào FSM. Orchestrator quyết định: im lặng, câu viết sẵn hay sinh câu mới.</> },
-            { t: "Sinh câu + Guard", d: "LiveInterview chọn một “nước đi” (làm rõ, đào sâu, chuyển câu…), LLM viết câu, Guard duyệt. Bị chặn thì sinh lại một lần, rồi dùng câu an toàn." },
-            { t: "Nói", d: <>Hành động <code>say</code> về worker; TTS đọc, phát xong gửi <code>agent_spoke</code> để tính im lặng đúng từ lúc ứng viên nghe hết câu.</> },
+            { t: "Nghe", d: "Âm thanh từ micro đi qua LiveKit tới worker; Silero VAD tách đoạn có tiếng nói, bỏ qua tiếng động ngắn hơn 0,25 giây." },
+            { t: "Nhận dạng", d: <>Whisper chạy trên Groq: <code>whisper-large-v3</code> cho tiếng Việt, bản turbo cho tiếng Anh. Song song, hệ thống nhận dạng lại với từ vựng lấy từ JD và CV.</> },
+            { t: "Chốt lượt", d: "Tiếng Việt: im lặng 1,5 giây thì coi như ứng viên đã nói xong; tiếng Anh dùng bộ phát hiện lượt nói. ASR fix sửa các thuật ngữ IT bị nghe sai." },
+            { t: "Gửi Orchestrator", d: <>Sự kiện <code>candidate_spoke</code> được đưa vào máy trạng thái; Orchestrator chọn im lặng, dùng câu soạn sẵn hay sinh câu mới.</> },
+            { t: "Sinh câu và kiểm duyệt", d: "LiveInterview chọn hướng hỏi (làm rõ, hỏi sâu, chuyển câu…), LLM viết câu, Guard kiểm duyệt. Bị chặn thì sinh lại một lần, sau đó dùng câu an toàn." },
+            { t: "Nói", d: <>Lệnh <code>say</code> về worker để TTS đọc; đọc xong worker báo <code>agent_spoke</code>, nhờ đó thời gian im lặng được tính từ lúc ứng viên nghe hết câu.</> },
           ]} />
         </Row>
-        <Band>AI trả lời sau ~3,5 s (máy phát triển) hay ~3,9 s (máy chủ); câu viết sẵn chỉ ~1,8 s.</Band>
+        <Band>AI trả lời sau khoảng 3,5 giây (trên máy chủ 3,9 giây); câu soạn sẵn chỉ khoảng 1,8 giây.</Band>
       </Body>
     </Page>
   );
@@ -468,28 +468,28 @@ function VoiceTurn() {
 function Reliability() {
   return (
     <Page>
-      <Head title="Guard & độ tin cậy đầu ra AI" section="TẦNG AI" lead="Không tin mô hình ở những gì kiểm tra được bằng mã; mọi lỗi của AI đều có đường dự phòng." />
+      <Head title="Guard và độ tin cậy của AI" section="TẦNG AI" lead="Việc kiểm tra được bằng mã thì không giao cho mô hình; mọi lỗi đều có phương án dự phòng." />
       <Body>
         <Row grow>
-          <Card at={1} icon="shield" eyebrow="GUARD 2 LỚP" title="Duyệt câu hỏi trước khi phát">
+          <Card at={1} icon="shield" eyebrow="GUARD 2 LỚP" title="Kiểm duyệt câu hỏi trước khi phát">
             <ul className="list sm">
-              <li><b>Luật cứng</b>: ≤ 35 từ, đúng một dấu “?”, không đời tư, không lặp, không ký hiệu mã, đúng ngôn ngữ.</li>
-              <li><b>LLM nhiệt độ 0</b> phân loại 10 nhóm lỗi:</li>
+              <li><b>Luật cố định</b>: tối đa 35 từ, đúng một dấu hỏi, không hỏi đời tư, không lặp, không chứa ký hiệu mã, đúng ngôn ngữ.</li>
+              <li><b>LLM ở nhiệt độ 0</b> phân loại theo 10 nhóm lỗi:</li>
             </ul>
             <div className="chips">
-              {["F1 hỏi lặp", "F2 gán điều chưa nói", "F3 sai kỹ thuật", "F4 lờ câu trả lời", "F5 lộ đáp án", "F6 hai ý", "F7 mơ hồ", "F8 ngoài JD", "F9 lệch cấp độ", "F10 xâm phạm đời tư"].map((c) => <span key={c} className="gn-chip">{c}</span>)}
+              {["F1 Hỏi lặp", "F2 Gán ý chưa nói", "F3 Sai kỹ thuật", "F4 Bỏ qua câu trả lời", "F5 Lộ đáp án", "F6 Hai ý một câu", "F7 Mơ hồ", "F8 Ngoài JD", "F9 Lệch cấp độ", "F10 Xâm phạm đời tư"].map((c) => <span key={c} className="gn-chip">{c}</span>)}
             </div>
           </Card>
-          <Card at={2} icon="layers" eyebrow="4 LỚP" title="Độ tin cậy">
+          <Card at={2} icon="layers" eyebrow="4 LỚP" title="Bốn lớp bảo vệ">
             <ol className="list sm">
-              <li><b>Ràng buộc đầu ra</b>: schema mode + Pydantic; ≤ 3 lần gọi, trần 15 s mỗi lượt.</li>
-              <li><b>Kiểm chứng sau mô hình</b>: trích dẫn phải khớp nguyên văn lời ứng viên.</li>
-              <li><b>Cách ly dữ liệu</b>: CV, JD, lời ứng viên nằm trong vùng dữ liệu; câu thao túng bị gắn cờ.</li>
-              <li><b>Dự phòng</b>: mô hình thứ hai, câu an toàn, gTTS, hàng đợi chấm bền thử lại 3 lần.</li>
+              <li><b>Ràng buộc đầu ra</b>: lược đồ JSON và Pydantic; mỗi lượt tối đa 3 lần gọi, không quá 15 giây.</li>
+              <li><b>Kiểm chứng sau khi sinh</b>: trích dẫn phải khớp nguyên văn lời ứng viên.</li>
+              <li><b>Tách dữ liệu khỏi chỉ dẫn</b>: CV, JD và lời ứng viên chỉ là dữ liệu; câu thao túng bị gắn cờ.</li>
+              <li><b>Dự phòng</b>: mô hình thứ hai, câu an toàn, gTTS, hàng đợi chấm tự thử lại 3 lần.</li>
             </ol>
           </Card>
         </Row>
-        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Thà nói câu an toàn còn hơn nói sai: trên 630 câu có nhãn, câu lỗi tới ứng viên giảm từ 10,0 còn 4,3 trên 100 câu.</p></In>
+        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Thà nói câu an toàn còn hơn nói sai. Nếu 10% câu sinh ra bị lỗi, Guard giảm số câu lỗi đến ứng viên từ 10,0 xuống 4,3 trên 100 câu.</p></In>
       </Body>
     </Page>
   );
@@ -498,33 +498,33 @@ function Reliability() {
 function Grading() {
   return (
     <Page>
-      <Head title="Chấm điểm & báo cáo" section="TẦNG AI" lead="LLM chấm từng câu và viết nhận xét; điểm tổng, ngưỡng đạt và kết luận do mã tính." />
+      <Head title="Chấm điểm và báo cáo" section="TẦNG AI" lead="LLM chấm từng câu và viết nhận xét; điểm tổng, ngưỡng đạt và kết luận đều do mã tính." />
       <Body>
         <Row grow>
           <Card at={1} icon="code" eyebrow="VÒNG 1 · OA" title="Chấm bằng test">
             <div className="formula">S = (40·P<sub>quiz</sub> + 60·P<sub>code</sub>) / 100</div>
             <ul className="list sm">
-              <li>P<sub>code</sub> = tỉ lệ test đạt, kể cả test ẩn.</li>
-              <li>Sandbox bận thì “đang chờ”, không tính 0.</li>
+              <li>P<sub>code</sub> là tỉ lệ test đạt, tính cả test ẩn.</li>
+              <li>Nếu sandbox đang bận, bài ở trạng thái chờ chứ không bị tính 0.</li>
             </ul>
           </Card>
-          <Card at={2} icon="chart" eyebrow="VÒNG 2 · INSPECTOR" title="Một lời gọi trên toàn transcript" style={{ flex: 1.45 }}>
+          <Card at={2} icon="chart" eyebrow="VÒNG 2 · INSPECTOR" title="Chấm một lần trên toàn bộ transcript" style={{ flex: 1.45 }}>
             <ul className="list sm">
-              <li>Gói bằng chứng <b>không có họ tên, email, SĐT</b>; nhiệt độ 0.</li>
-              <li>5 tiêu chí thang 0–5: chiều sâu kỹ thuật, kiến thức miền, giải quyết vấn đề, giao tiếp, cộng tác.</li>
-              <li>Câu đúng nhưng sách vở, chung chung: <b>trần 3 điểm</b>.</li>
-              <li>Mã giữ câu trích khớp nguyên văn, tính S = Σw·s / Σw; <b>đạt khi S ≥ 3,5 (70/100)</b>.</li>
+              <li>Gói bằng chứng đã bỏ <b>họ tên, email, số điện thoại</b>; nhiệt độ 0.</li>
+              <li>5 tiêu chí, thang 0–5: chiều sâu kỹ thuật, kiến thức chuyên ngành, giải quyết vấn đề, giao tiếp, cộng tác.</li>
+              <li>Câu trả lời đúng nhưng chung chung, thuần lý thuyết: <b>tối đa 3 điểm</b>.</li>
+              <li>Mã chỉ giữ trích dẫn khớp nguyên văn rồi tính S = Σw·s / Σw; <b>đạt khi S ≥ 3,5 (70/100)</b>.</li>
             </ul>
           </Card>
-          <Card at={3} icon="app" eyebrow="VÒNG 3 · HỘI ĐỒNG" title="Phiếu của người">
+          <Card at={3} icon="app" eyebrow="VÒNG 3 · HỘI ĐỒNG" title="Phiếu của hội đồng">
             <div className="formula">S = round(20 × r̄)</div>
             <ul className="list sm">
-              <li>r̄ = trung bình phiếu 4 tiêu chí, thang 1–5.</li>
-              <li>Báo cáo liệt kê trạm và phiếu từng người.</li>
+              <li>r̄ là điểm trung bình các phiếu (4 tiêu chí, thang 1–5).</li>
+              <li>Báo cáo liệt kê từng trạm và phiếu của từng người.</li>
             </ul>
           </Card>
         </Row>
-        <In at={4} className="gn-mint gn-band"><i className="dot" /><p className="txt">Tổng hợp bằng luật: HR đánh trượt vòng nào → từ chối; mọi vòng ≥ 70 → tuyển; còn lại → giữ lại. Chỉ là đề xuất; báo cáo cuối xuất PDF, trích dẫn mở ghi hình đúng thời điểm.</p></In>
+        <In at={4} className="gn-mint gn-band"><i className="dot" /><p className="txt">Kết quả tổng hợp theo luật: HR đánh trượt vòng nào thì Từ chối, mọi vòng từ 70 điểm trở lên thì Tuyển, còn lại Giữ lại. Đây chỉ là đề xuất; HR quyết định cuối cùng.</p></In>
       </Body>
     </Page>
   );
@@ -533,30 +533,30 @@ function Grading() {
 function OA() {
   return (
     <Page>
-      <Head title="Bài OA & sandbox chạy mã" section="THIẾT KẾ" lead="Đồng hồ và đáp án đều nằm ở máy chủ; trình duyệt không bao giờ thấy test ẩn." />
+      <Head title="Bài OA và sandbox chạy mã" section="THIẾT KẾ" lead="Đồng hồ và đáp án đều nằm trên máy chủ; trình duyệt không bao giờ nhận được test ẩn." />
       <Body>
         <Row grow>
-          <Card at={1} icon="notebook" eyebrow="LUỒNG LÀM BÀI" title="Từ bắt đầu tới nộp">
+          <Card at={1} icon="notebook" eyebrow="QUY TRÌNH LÀM BÀI" title="Từ lúc bắt đầu đến khi nộp">
             <ol className="list sm">
-              <li>Bắt đầu: chụp lại đề vào <span className="mono">oa_state</span>, hạn chót theo đồng hồ máy chủ.</li>
-              <li>Tự lưu mỗi thay đổi; “Chạy test” chỉ chạy test mẫu (≤ 10 lần/phút).</li>
-              <li>Nộp bài: chấm trắc nghiệm và mọi test, kể cả test ẩn.</li>
-              <li>Hết giờ thì tự nộp; đóng trình duyệt thì sweeper nộp sau 30 s ân hạn.</li>
+              <li>Khi bắt đầu, hệ thống lưu lại bản đề vào <span className="mono">oa_state</span> và tính hạn nộp theo đồng hồ máy chủ.</li>
+              <li>Bài làm được lưu tự động; nút “Chạy test” chỉ chạy test mẫu, tối đa 10 lần mỗi phút.</li>
+              <li>Khi nộp, hệ thống chấm trắc nghiệm và toàn bộ test, kể cả test ẩn.</li>
+              <li>Hết giờ thì tự nộp; nếu ứng viên đóng trình duyệt, tác vụ nền nộp thay sau 30 giây.</li>
             </ol>
           </Card>
           <Card at={2} icon="shield" eyebrow="SANDBOX NHIỀU LỚP" title="code-runner">
             <ul className="list sm">
-              <li>Mạng nội bộ không Internet, không biến bí mật, <span className="mono">cap_drop: ALL</span>.</li>
-              <li>Hạ quyền sang user <span className="mono">runner</span>, rlimit CPU, bộ nhớ, số tiến trình.</li>
-              <li>Mỗi test 2.000 ms, 256 MB; mã ≤ 64 KB; Python, Node, OpenJDK 17, g++ 12.</li>
-              <li><b>Chỉ chạy, không biết đáp án</b>: backend tự so kết quả.</li>
+              <li>Chạy trong mạng nội bộ, không có Internet, không có biến bí mật, bỏ mọi đặc quyền (<span className="mono">cap_drop: ALL</span>).</li>
+              <li>Chạy dưới tài khoản <span className="mono">runner</span>, giới hạn CPU, bộ nhớ và số tiến trình.</li>
+              <li>Mỗi test tối đa 2.000 ms, 256 MB; mã nguồn tối đa 64 KB.</li>
+              <li><b>Chỉ chạy mã, không biết đáp án</b>: backend tự so sánh kết quả.</li>
             </ul>
           </Card>
         </Row>
         <In at={3} className="gn-glass kpis" style={{ flex: "none" }}>
-          <div className="kpi"><b>30/30</b><span>bài trong kho đề qua kiểm định</span></div>
-          <div className="kpi"><b>4</b><span>ngôn ngữ lập trình</span></div>
-          <div className="kpi"><b>8 · 30 · 5</b><span>bài code · câu trắc nghiệm · bộ câu sàng lọc nạp sẵn</span></div>
+          <div className="kpi"><b>30/30</b><span>bài trong kho đề đạt kiểm định</span></div>
+          <div className="kpi"><b>4</b><span>ngôn ngữ lập trình được hỗ trợ</span></div>
+          <div className="kpi"><b>8 · 30 · 5</b><span>bài lập trình · câu trắc nghiệm · bộ câu hỏi</span></div>
         </In>
       </Body>
     </Page>
@@ -566,35 +566,35 @@ function OA() {
 function Proctoring() {
   return (
     <Page>
-      <Head title="Giám sát gian lận hai lớp" section="THIẾT KẾ" lead="Hệ thống chỉ đánh dấu những đoạn đáng xem lại kèm bằng chứng; HR là người kết luận." />
+      <Head title="Giám sát gian lận hai lớp" section="THIẾT KẾ" lead="Hệ thống chỉ đánh dấu những đoạn cần xem lại kèm bằng chứng; HR là người kết luận." />
       <Body>
         <Row grow>
-          <Card at={1} icon="globe" eyebrow="LỚP 1 · TRÌNH DUYỆT" title="Thời gian thực">
+          <Card at={1} icon="globe" eyebrow="LỚP 1 · TRÌNH DUYỆT" title="Phát hiện tức thời">
             <ul className="list sm">
-              <li>MediaPipe Face Landmarker ~4 khung/giây.</li>
-              <li>Nhìn ra ngoài: đầu lệch &gt; 12° ngang / 22° dọc hoặc mắt lệch &gt; 0,25, kéo dài 4 s.</li>
-              <li>Nhiều khuôn mặt, chuyển tab &gt; 0,5 s, màn hình phụ, dán &gt; 200 ký tự.</li>
-              <li>Mỗi mốc kèm ≤ 7 ảnh quanh thời điểm.</li>
+              <li>Face Landmarker, khoảng 4 khung hình mỗi giây.</li>
+              <li>Nhìn ra ngoài: đầu lệch quá 12° ngang, 22° dọc hoặc mắt lệch quá 0,25, kéo dài 4 giây.</li>
+              <li>Nhiều khuôn mặt, chuyển tab, màn hình phụ, dán quá 200 ký tự.</li>
+              <li>Mỗi mốc kèm tối đa 7 ảnh chụp.</li>
             </ul>
           </Card>
-          <Card at={2} icon="gpu" eyebrow="LỚP 2 · MÁY CHỦ" title="Kiểm lại trên video">
+          <Card at={2} icon="gpu" eyebrow="LỚP 2 · MÁY CHỦ" title="Hậu kiểm trên video">
             <ul className="list sm">
-              <li>Sau vòng: giải mã 4 khung/giây, chạy trên CPU.</li>
-              <li>Face Landmarker, BlazeFace đếm mặt, EfficientDet-Lite2 tìm điện thoại.</li>
-              <li>Xác nhận hoặc bác mốc của trình duyệt, bỏ trùng.</li>
-              <li>Video 30 phút: ~264 s, không tốn chi phí API.</li>
+              <li>Sau mỗi vòng, đọc video 4 khung hình mỗi giây trên CPU.</li>
+              <li>BlazeFace đếm khuôn mặt, EfficientDet-Lite2 tìm điện thoại.</li>
+              <li>Xác nhận hoặc bác bỏ mốc từ trình duyệt, loại mốc trùng.</li>
+              <li>Video 30 phút xử lý trong khoảng 264 giây, không tốn phí API.</li>
             </ul>
           </Card>
-          <Card at={3} icon="chart" eyebrow="MỨC RỦI RO" title="7 luật viết bằng mã">
+          <Card at={3} icon="chart" eyebrow="MỨC RỦI RO" title="7 luật cố định">
             <ul className="list sm">
-              <li>Thấp / vừa / cao / chưa đủ dữ liệu; không dùng LLM.</li>
-              <li>Không đổi điểm của Inspector.</li>
-              <li>Mức cao ở vòng 1 và 3 → cảnh báo trực tiếp cho HR.</li>
-              <li>HR xác nhận hay bỏ qua từng mốc.</li>
+              <li>Xếp mức thấp, vừa, cao hoặc chưa đủ dữ liệu; không dùng LLM.</li>
+              <li>Không làm thay đổi điểm của bộ chấm.</li>
+              <li>Mức cao ở vòng 1, 3 được báo ngay cho HR.</li>
+              <li>HR xác nhận hoặc bỏ qua từng mốc.</li>
             </ul>
           </Card>
         </Row>
-        <In at={4} className="gn-mint gn-band"><i className="dot" /><p className="txt">Áp dụng cả 3 vòng, ứng viên đồng ý trước khi bắt đầu. AI không nhắc, không dừng buổi, không trừ điểm.</p></In>
+        <In at={4} className="gn-mint gn-band"><i className="dot" /><p className="txt">Áp dụng cho cả 3 vòng khi ứng viên đã đồng ý. Hệ thống không nhắc nhở, không dừng buổi và không trừ điểm ứng viên.</p></In>
       </Body>
     </Page>
   );
@@ -602,16 +602,16 @@ function Proctoring() {
 
 function Security() {
   const items: [IconName, string, ReactNode][] = [
-    ["key", "Token theo phạm vi", <>JWT HS256: HR 7 ngày, ứng viên 45 ngày, người phỏng vấn 2 ngày; đổi mật khẩu thu hồi mọi token HR.</>],
-    ["layers", "Thu hồi liên kết", <>Đổi lịch hay mời lại tăng <span className="mono">link_version</span>; liên kết cũ trả <span className="mono">410 link_replaced</span>, không cần danh sách đen.</>],
-    ["shield", "Mật khẩu & đăng nhập", <>PBKDF2-SHA256 200.000 vòng, muối ngẫu nhiên; quá 5 lần sai trong 15 phút thì chặn theo IP và email.</>],
-    ["tuning", "Dịch vụ nội bộ", <>Mỗi kênh một <span className="mono">X-Service-Key</span>; Orchestrator kiểm loại sự kiện được phép theo từng khóa.</>],
-    ["volume", "Dữ liệu cá nhân", <>Video xóa sau 90 ngày, dữ liệu Orchestrator sau 30 ngày; gói chấm không có tên, email, SĐT.</>],
-    ["code", "Không lộ đáp án", <>Lời giải mẫu và test ẩn không bao giờ tới trình duyệt; ghi hình chỉ HR xem qua token riêng từng tệp.</>],
+    ["key", "Token theo vai trò", <>JWT có thời hạn: HR 7 ngày, ứng viên 45 ngày, người phỏng vấn 2 ngày. Khi HR đổi mật khẩu, mọi token cũ đều mất hiệu lực.</>],
+    ["layers", "Thu hồi liên kết", <>Khi mời lại hoặc đổi lịch, <span className="mono">link_version</span> tăng lên; liên kết cũ trả về <span className="mono">410 link_replaced</span>, không cần danh sách đen.</>],
+    ["shield", "Mật khẩu và đăng nhập", <>Băm bằng PBKDF2-SHA256 với 200.000 vòng và muối ngẫu nhiên; sai 5 lần trong 15 phút thì bị chặn theo IP và email.</>],
+    ["tuning", "Giữa các dịch vụ", <>Mỗi kênh gọi dùng một <span className="mono">X-Service-Key</span> riêng; Orchestrator chỉ nhận loại sự kiện mà khóa đó được phép gửi.</>],
+    ["volume", "Dữ liệu cá nhân", <>Video tự xóa sau 90 ngày, dữ liệu Orchestrator sau 30 ngày; gói chấm điểm không chứa tên, email, số điện thoại.</>],
+    ["code", "Bảo vệ đáp án", <>Lời giải mẫu và test ẩn không bao giờ gửi xuống trình duyệt; video chỉ HR xem được, qua token riêng cho từng tệp.</>],
   ];
   return (
     <Page>
-      <Head title="Bảo mật & phân quyền" section="THIẾT KẾ" lead="Ứng viên, người phỏng vấn không có tài khoản; mọi quyền đi theo token thu hồi được." />
+      <Head title="Bảo mật và phân quyền" section="THIẾT KẾ" lead="Ứng viên, người phỏng vấn không cần tài khoản; mọi quyền gắn với token và thu hồi được." />
       <Body>
         <div className="grid3">
           {items.map(([ic, t, d], i) => (
@@ -632,7 +632,7 @@ function Deploy() {
   const stack: [string, string][] = [
     ["Giao diện", "React 19, Vite, Monaco Editor, livekit-client, Yjs"],
     ["Máy chủ", "Python 3.12, FastAPI, SQLAlchemy 2.0, PostgreSQL 16"],
-    ["Lớp AI", "LangGraph + checkpoint PostgreSQL, livekit-agents, Pydantic"],
+    ["Tầng AI", "LangGraph (checkpoint trên PostgreSQL), livekit-agents, Pydantic"],
     ["Mô hình", "gemma-4-31b-it (OpenRouter), Whisper (Groq), kokoro, VieNeu, gTTS"],
     ["Giám sát", "MediaPipe Tasks Vision, PyAV"],
     ["Đóng gói", "Docker Compose, nginx, LiveKit Cloud"],
@@ -640,19 +640,19 @@ function Deploy() {
   ];
   return (
     <Page>
-      <Head title="Công nghệ & triển khai" section="CHƯƠNG 4" lead="Cùng một docker-compose.yml chạy trên máy từng thành viên và trên máy chủ không GPU." />
+      <Head title="Công nghệ và triển khai" section="CHƯƠNG 4" lead="Mọi máy, kể cả máy chủ không có GPU, đều chạy cùng một tệp docker-compose.yml." />
       <Body>
         <Row grow>
           <article className="gn-glass gn-pad card" style={{ flex: 1.25 }}>
-            <div className="gn-eyebrow">CÔNG NGHỆ</div>
+            <div className="gn-eyebrow">CÔNG NGHỆ SỬ DỤNG</div>
             <table className="tbl"><tbody>{stack.map(([a, b]) => <tr key={a}><td style={{ width: 120 }}><b>{a}</b></td><td>{b}</td></tr>)}</tbody></table>
           </article>
-          <Card icon="cloud" eyebrow="TRIỂN KHAI" title="Một máy chủ, tự cập nhật" style={{ flex: 1 }}>
+          <Card icon="cloud" eyebrow="TRIỂN KHAI" title="Một máy chủ, tự động cập nhật" style={{ flex: 1 }}>
             <ul className="list sm">
-              <li>5 dịch vụ lõi luôn chạy; profile <span className="mono">ai</span> thêm orchestrator, ai-services, interview-agent, 2 dịch vụ TTS.</li>
-              <li>Mọi thay đổi qua pull request + CI 6 công việc kiểm thử.</li>
-              <li>Hợp nhất vào <span className="mono">main</span>: máy chủ tự build, bật trang bảo trì, kiểm healthcheck, lỗi thì quay về bản trước.</li>
-              <li>Truy cập qua địa chỉ HTTPS công khai cố định; nhàn rỗi ~4 GB RAM.</li>
+              <li>5 dịch vụ lõi luôn chạy; profile <span className="mono">ai</span> bổ sung orchestrator, ai-services, interview-agent và 2 dịch vụ TTS.</li>
+              <li>Mọi thay đổi đi qua pull request, được review và chạy CI với 6 nhóm kiểm thử.</li>
+              <li>Khi hợp nhất vào <span className="mono">main</span>, máy chủ tự cập nhật lên bản mới.</li>
+              <li>Cấu hình và khóa bí mật nằm trong biến môi trường, không đưa vào mã nguồn.</li>
             </ul>
           </Card>
         </Row>
@@ -664,11 +664,11 @@ function Deploy() {
 function UiHr() {
   return (
     <Page>
-      <Head title="Giao diện HR" section="KẾT QUẢ" lead="Mọi thông tin của một ứng viên trên một màn hình; chuyển Việt – Anh không tải lại trang." />
+      <Head title="Giao diện HR" section="KẾT QUẢ" lead="Toàn bộ thông tin của một ứng viên nằm trên một màn hình; đổi Việt – Anh không cần tải lại trang." />
       <Body>
         <div className="shots">
           <Shot className="big" src={hrCases} cap={<><b>Danh sách ứng viên</b> · tiến độ 3 vòng, việc cần làm, bộ lọc “Cần tôi xử lý”</>} />
-          <Shot src={hrNew} cap={<><b>Tạo hồ sơ</b> · nạp JD, CV từ PDF/DOCX/TXT, kiểm trùng</>} />
+          <Shot src={hrNew} cap={<><b>Tạo hồ sơ</b> · nạp JD, CV từ tệp PDF, DOCX, TXT; kiểm tra trùng</>} />
           <Shot src={hrP2} cap={<><b>Thiết lập vòng 2</b> · AI gợi ý câu hỏi, HR duyệt từng câu</>} />
         </div>
       </Body>
@@ -679,11 +679,11 @@ function UiHr() {
 function UiCand() {
   return (
     <Page>
-      <Head title="Giao diện ứng viên" section="KẾT QUẢ" lead="Ứng viên chỉ cần mở liên kết trong thư mời: kiểm tra thiết bị, đồng ý ghi hình rồi vào vòng." />
+      <Head title="Giao diện ứng viên" section="KẾT QUẢ" lead="Ứng viên chỉ cần mở liên kết trong thư mời, kiểm tra thiết bị và đồng ý ghi hình là có thể bắt đầu." />
       <Body>
         <div className="shots">
-          <Shot className="big" src={candCode} cap={<><b>Bài lập trình</b> · Monaco Editor, chọn ngôn ngữ, chạy test mẫu, đồng hồ máy chủ</>} />
-          <Shot src={candLobby} cap={<><b>Phòng chờ</b> · camera, micro, đồng ý ghi hình</>} />
+          <Shot className="big" src={candCode} cap={<><b>Bài lập trình</b> · trình soạn thảo Monaco, chọn ngôn ngữ, chạy test mẫu, đồng hồ đếm ngược</>} />
+          <Shot src={candLobby} cap={<><b>Phòng chờ</b> · kiểm tra camera, micro, đồng ý ghi hình</>} />
           <Shot src={candScr} cap={<><b>Sàng lọc với AI</b> · AI kiểm tra micro trước khi hỏi</>} />
         </div>
       </Body>
@@ -694,12 +694,12 @@ function UiCand() {
 function UiReport() {
   return (
     <Page>
-      <Head title="Báo cáo đánh giá" section="KẾT QUẢ" lead="Báo cáo từng vòng có điểm, trích dẫn nguyên văn và nút mở ghi hình; HR chốt quyết định cuối." />
+      <Head title="Báo cáo đánh giá" section="KẾT QUẢ" lead="Báo cáo từng vòng có điểm, trích dẫn nguyên văn lời ứng viên và liên kết tới đúng đoạn ghi hình." />
       <Body>
         <div className="shots">
-          <Shot className="big" src={repP2} cap={<><b>Báo cáo vòng 2</b> · điểm từng câu, trích dẫn đã đối chiếu transcript, câu hỏi thêm, ý bỏ sót</>} />
+          <Shot className="big" src={repP2} cap={<><b>Báo cáo vòng 2</b> · điểm từng câu, trích dẫn đã đối chiếu transcript, câu hỏi thêm, ý còn thiếu</>} />
           <Shot src={repSummary} cap={<><b>Báo cáo cuối</b> · tóm tắt 3 vòng, đề xuất, xuất PDF</>} />
-          <Shot src={hrDone} cap={<><b>Hồ sơ hoàn tất</b> · Đạt / Không đạt / Giữ lại</>} />
+          <Shot src={hrDone} cap={<><b>Hồ sơ hoàn tất</b> · HR chọn Đạt, Không đạt hoặc Giữ lại</>} />
         </div>
       </Body>
     </Page>
@@ -711,29 +711,29 @@ function UiReport() {
 function Testing() {
   return (
     <Page>
-      <Head title="Kiểm thử" section="ĐÁNH GIÁ" lead="Kim tự tháp kiểm thử từ unit tới kịch bản mô phỏng; mọi pull request phải qua CI." />
+      <Head title="Kiểm thử" section="ĐÁNH GIÁ" lead="Kiểm thử theo mô hình kim tự tháp, từ unit test đến kịch bản mô phỏng; mọi PR đều qua CI." />
       <Body>
         <div className="gn-glass kpis" style={{ flex: "none" }}>
-          <div className="kpi"><b>6.382</b><span>test lớp AI</span></div>
+          <div className="kpi"><b>6.382</b><span>test tầng AI</span></div>
           <div className="kpi"><b>557</b><span>test backend</span></div>
           <div className="kpi"><b>115</b><span>test giao diện</span></div>
-          <div className="kpi"><b>28/28</b><span>lượt kịch bản đạt</span></div>
+          <div className="kpi"><b>28/28</b><span>lượt chạy kịch bản đạt</span></div>
         </div>
         <Row grow>
-          <Card at={1} icon="layers" eyebrow="CÁC TẦNG" title="Từ unit tới E2E">
+          <Card at={1} icon="layers" eyebrow="CÁC MỨC KIỂM THỬ" title="Từ unit test đến đầu cuối">
             <ul className="list sm">
-              <li>Unit: giao diện, backend (SQLite in-memory), lớp AI.</li>
-              <li>Tích hợp trên container thật: sandbox, PostgreSQL, kho đề, smoke API.</li>
-              <li>Bộ đánh giá chất lượng gọi mô hình thật (ngoài CI mặc định).</li>
-              <li>E2E giọng nói thủ công: buổi sàng lọc thật chạy trọn ngày 28/11/2026.</li>
+              <li>Unit test cho giao diện, backend (SQLite trong bộ nhớ) và tầng AI.</li>
+              <li>Kiểm thử tích hợp trên container thật: sandbox, PostgreSQL, kho đề, API.</li>
+              <li>Bộ đánh giá chất lượng gọi mô hình thật, chạy riêng ngoài CI.</li>
+              <li>Kiểm thử đầu cuối giọng nói làm thủ công: ngày 28/11/2026, một buổi sàng lọc chạy trọn qua backend, Orchestrator và worker.</li>
             </ul>
           </Card>
-          <Card at={2} icon="tuning" eyebrow="26 KỊCH BẢN FSM" title="Tình huống khó, chạy trong vài giây">
+          <Card at={2} icon="tuning" eyebrow="26 KỊCH BẢN MÔ PHỎNG" title="Tình huống khó, chạy trong vài giây">
             <ul className="list sm">
-              <li>Vào trễ, không đến, rớt mạng rồi vào lại.</li>
-              <li>HR không phản hồi 24 giờ.</li>
-              <li>LLM lỗi: buổi vẫn tiếp tục bằng câu an toàn.</li>
-              <li>Guard chặn câu lộ đáp án, câu hỏi đời tư.</li>
+              <li>Ứng viên vào trễ, vắng mặt, mất mạng rồi vào lại.</li>
+              <li>HR không phản hồi trong 24 giờ.</li>
+              <li>LLM lỗi nhưng buổi vẫn tiếp tục bằng câu an toàn.</li>
+              <li>Guard chặn câu hỏi lộ đáp án hoặc hỏi chuyện đời tư.</li>
             </ul>
           </Card>
         </Row>
@@ -744,25 +744,25 @@ function Testing() {
 
 function AiEval() {
   const nums: [string, string, string][] = [
-    ["90,8%", "Inspector trúng khoảng điểm", "+28,1 điểm % so với chấm theo độ dài · 53 buổi"],
-    ["91,2%", "Phân tích CV đúng", "+12,3 điểm % so với so khớp chuỗi · rẻ hơn ~50×"],
-    ["10 → 4,3", "câu lỗi tới ứng viên / 100 câu", "Guard 2 lớp · 630 câu có nhãn"],
-    ["3,12", "điểm bài “chép ChatGPT”", "trước đây 4,63, ngang ứng viên giỏi"],
-    ["0,03–0,10", "điểm lệch khi đổi danh tính", "tên, giới tính, vùng miền · 117 lần chấm"],
-    ["62/62", "bộ câu gợi ý hợp lệ", "bám JD/CV 96,7%, không trùng"],
-    ["13", "mô hình được so", "gemma-4-31b-it: câu lỗi 10%, thấp nhất"],
-    ["10/10", "thứ tự giỏi > khá > yếu đúng", "sai số tuyệt đối 0,33 trên thang 5"],
+    ["90,8%", "bộ chấm cho điểm đúng khoảng", "cao hơn 28,1 điểm % so với chấm theo độ dài · 53 buổi"],
+    ["91,2%", "phân tích CV chính xác", "cao hơn 12,3 điểm % so với so khớp chuỗi · rẻ hơn ~50 lần"],
+    ["10 → 4,3", "câu lỗi đến ứng viên / 100 câu", "nhờ Guard, giả định 10% câu sinh ra bị lỗi"],
+    ["3,12", "điểm bài trả lời chép từ ChatGPT", "trước khi sửa là 4,63, ngang ứng viên giỏi"],
+    ["0,03–0,10", "chênh lệch điểm khi đổi danh tính", "tên, giới tính, vùng miền · 117 lần chấm"],
+    ["62/62", "lần gợi ý câu hỏi hợp lệ", "96,7% bám sát JD và CV, không câu nào trùng"],
+    ["13", "mô hình được so sánh", "gemma-4-31b-it có tỉ lệ câu lỗi thấp nhất (10%)"],
+    ["10/10", "lần xếp đúng thứ tự giỏi > khá > yếu", "sai số tuyệt đối trung bình 0,33 trên thang 5"],
   ];
   return (
     <Page>
-      <Head title="Chất lượng các tác tử AI" section="ĐÁNH GIÁ" lead="Đáp án viết trước khi chạy, CI 95% bằng bootstrap, luôn so với cách không dùng LLM." />
+      <Head title="Chất lượng các tác tử AI" section="ĐÁNH GIÁ" lead="Đáp án chốt trước khi chạy, khoảng tin cậy 95% bằng bootstrap, có so với cách không dùng LLM." />
       <Body>
         <div className="nums">
           {nums.map(([b, s, e], i) => (
             <In key={s} at={i < 4 ? 1 : 2} className="gn-glass"><b>{b}</b><span>{s}</span><em>{e}</em></In>
           ))}
         </div>
-        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Đo có hệ thống tìm ra lỗ hổng “trôi chảy nhưng chung chung vẫn điểm cao” và dẫn tới sửa rubric chấm.</p></In>
+        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Nhờ đo có hệ thống, nhóm phát hiện lỗ hổng “trả lời trôi chảy nhưng chung chung vẫn được điểm cao” và đã sửa lại cách chấm.</p></In>
       </Body>
     </Page>
   );
@@ -770,33 +770,33 @@ function AiEval() {
 
 function Latency() {
   const seg: [string, number, string][] = [
-    ["Chốt lượt", 1.47, "a"], ["Soạn câu + Guard", 1.78, "b"], ["Nối", 0.15, "c"], ["TTS", 0.13, "d"],
+    ["Chốt lượt", 1.47, "a"], ["Soạn câu và kiểm duyệt", 1.78, "b"], ["Chuyển tiếp", 0.15, "c"], ["TTS", 0.13, "d"],
   ];
   const total = 3.53;
   return (
     <Page>
-      <Head title="Độ trễ, chi phí & tiếng Việt" section="ĐÁNH GIÁ" lead="Hội thoại gần thời gian thực trên máy chủ không GPU, chi phí dưới 0,3 USD một buổi." />
+      <Head title="Độ trễ, chi phí và tiếng Việt" section="ĐÁNH GIÁ" lead="Hội thoại gần với thời gian thực trên máy chủ không GPU, chi phí dưới 0,3 USD cho mỗi buổi." />
       <Body>
         <Row grow>
           <article className="gn-glass gn-pad card" style={{ flex: 1.3 }}>
-            <div className="gn-eyebrow">MỘT LƯỢT CÓ LLM · TRUNG VỊ (GIÂY)</div>
+            <div className="gn-eyebrow">MỘT LƯỢT CÓ GỌI LLM · TRUNG VỊ (GIÂY)</div>
             <div className="lat">
               {seg.map(([t, s, c]) => <div key={t} className={"seg " + c} style={v({ "--w": (s / total * 100) + "%" })}><b>{s.toLocaleString("vi")}</b></div>)}
             </div>
             <div className="lat-key">{seg.map(([t, , c]) => <span key={t}><i className={"sw " + c} />{t}</span>)}<span className="tot">≈ 3,53 s · máy chủ 3,91 s</span></div>
             <table className="tbl" style={{ marginTop: 10 }}>
-              <thead><tr><th>STT tiếng Việt</th><th className="num">FLEURS</th><th className="num">Câu thuật ngữ IT</th></tr></thead>
+              <thead><tr><th>WER tiếng Việt</th><th className="num">FLEURS</th><th className="num">Câu nhiều thuật ngữ IT</th></tr></thead>
               <tbody>
-                <tr><td><b>Groq whisper-large-v3 (chọn)</b></td><td className="num">8,3%</td><td className="num">37,5%</td></tr>
+                <tr><td><b>Groq whisper-large-v3 (được chọn)</b></td><td className="num">8,3%</td><td className="num">37,5%</td></tr>
                 <tr><td>PhoWhisper-large (GPU)</td><td className="num">8,1%</td><td className="num">43,9%</td></tr>
                 <tr><td>faster-whisper large-v3 (GPU)</td><td className="num">8,3%</td><td className="num">38,2%</td></tr>
               </tbody>
             </table>
           </article>
           <div className="card-col" style={{ flex: 1 }}>
-            <In at={1} className="gn-glass gn-pad stat"><b>0,05–0,28 USD</b><span>một buổi 30 phút; phần LLM chỉ 0,025–0,040 USD</span></In>
-            <In at={2} className="gn-glass gn-pad stat"><b>50,8% → 83,3%</b><span>thuật ngữ nghe đúng nhờ ASR fix; WER 16,4% → 13,1% trên giọng thật</span></In>
-            <In at={3} className="gn-glass gn-pad stat"><b>68 lượt</b><span>trung bình mỗi buổi 30 phút (13 buổi thử, 213 lượt)</span></In>
+            <In at={1} className="gn-glass gn-pad stat"><b>0,05–0,28 USD</b><span>cho một buổi 30 phút; riêng LLM chỉ 0,025–0,040 USD</span></In>
+            <In at={2} className="gn-glass gn-pad stat"><b>50,8% → 83,3%</b><span>thuật ngữ được nhận dạng đúng nhờ ASR fix; WER giảm từ 16,4% xuống 13,1% trên giọng thật</span></In>
+            <In at={3} className="gn-glass gn-pad stat"><b>68 lượt</b><span>hỏi đáp trung bình trong một buổi 30 phút (13 buổi thử, 213 lượt)</span></In>
           </div>
         </Row>
       </Body>
@@ -806,14 +806,14 @@ function Latency() {
 
 function ProctorEval() {
   const nums: [string, string, string][] = [
-    ["70,2%", "khoảng gian lận HR thấy ≥ 1 mốc", "+88,5 so với mốc ngẫu nhiên"],
-    ["0/24", "người trung thực bị xếp mức cao", "sau khi máy chủ kiểm lại"],
-    ["0,267 → 0,605", "F1 phát hiện nhìn ra ngoài", "nhờ chọn lại ngưỡng"],
-    ["38,7%", "khoảng có mốc được tính", "sau khi máy chủ xác nhận"],
+    ["70,2%", "lần gian lận có ít nhất một mốc", "KTC 95%: 61,3–80,4%; cao hơn mức ngẫu nhiên"],
+    ["38,7%", "lần gian lận có mốc được tính", "sau khi máy chủ xác nhận"],
+    ["0/24", "người trung thực bị xếp mức cao", "xét mốc nhìn ra ngoài, sau khi máy chủ kiểm tra"],
+    ["0,267 → 0,605", "F1 phát hiện nhìn ra ngoài", "sau khi chọn lại ngưỡng"],
   ];
   return (
     <Page>
-      <Head title="Giám sát gian lận: kết quả đo" section="ĐÁNH GIÁ" lead="Đo trên bộ OEP: 24 video thi, 419 phút, 564 lần gian lận có nhãn." />
+      <Head title="Giám sát gian lận: kết quả đo" section="ĐÁNH GIÁ" lead="Đánh giá trên bộ dữ liệu OEP: 24 video thi, 419 phút, 564 lần gian lận đã gán nhãn." />
       <Body>
         <div className="nums">
           {nums.map(([b, s, e]) => (
@@ -822,15 +822,15 @@ function ProctorEval() {
         </div>
         <Row>
           <In at={2} as="article" className="gn-glass gn-pad card" style={{ flex: 1 }}>
-            <div className="gn-eyebrow">VÌ SAO CHỌN NHIỀU MỐC HƠN</div>
-            <p className="gn-card-body sm">Cấu hình ít mốc nhầm hơn (5,39 / 10 phút) bị loại vì recall chỉ 0,644: bỏ sót một lần gian lận thì không lấy lại được, còn mốc nhầm thì HR lọc được.</p>
+            <div className="gn-eyebrow">VÌ SAO ƯU TIÊN BẮT ĐỦ</div>
+            <p className="gn-card-body sm">Cấu hình ít mốc nhầm hơn (5,39 mốc mỗi 10 phút) bị loại vì chỉ bắt được 64,4%: bỏ sót gian lận thì không lấy lại được, còn mốc nhầm thì HR có thể bỏ qua.</p>
           </In>
           <In at={2} as="article" className="gn-glass gn-pad card" style={{ flex: 1 }}>
-            <div className="gn-eyebrow">PHÉP ĐO</div>
-            <p className="gn-card-body sm">Recall theo khoảng ±2 s, so với mốc dời ngẫu nhiên 200 lần; khoảng tin cậy bằng bootstrap theo người 2.000 lần.</p>
+            <div className="gn-eyebrow">CÁCH ĐO</div>
+            <p className="gn-card-body sm">Một lần gian lận được tính là bắt được nếu có mốc trong phạm vi ±2 giây; so với mốc đặt ngẫu nhiên 200 lần; bootstrap theo người 2.000 lần.</p>
           </In>
         </Row>
-        <Band clay>Hạn chế: còn ~26,6 mốc nhầm mỗi 30 phút trung thực; chưa đo chuyển tab và vòng 2 trên dữ liệu thật.</Band>
+        <Band clay>Hạn chế: còn khoảng 26,6 mốc nhầm trong mỗi 30 phút làm bài trung thực; chưa đo chuyển tab và vòng 2 trên dữ liệu thật.</Band>
       </Body>
     </Page>
   );
@@ -839,25 +839,25 @@ function ProctorEval() {
 function Conclusion() {
   return (
     <Page>
-      <Head title="Kết luận" section="KẾT LUẬN" lead="Sau 8 tuần, VoxHire chạy thực tế trên một máy chủ truy cập qua Internet." />
+      <Head title="Kết luận" section="KẾT LUẬN" lead="Sau 8 tuần, VoxHire đã vận hành thực tế trên một máy chủ truy cập được qua Internet." />
       <Body>
         <Row grow>
-          <Card at={1} icon="shield" eyebrow="ĐẠT ĐƯỢC" title="Kết quả">
+          <Card at={1} icon="shield" eyebrow="ĐẠT ĐƯỢC" title="Kết quả chính">
             <ul className="list">
-              <li>Quy trình 3 vòng có cổng duyệt HR, đủ mọi chức năng của đề cương.</li>
-              <li>Hệ đa tác tử: FSM quyết luồng, LLM sinh ngôn ngữ, mã kiểm trích dẫn và điểm.</li>
-              <li>Phỏng vấn giọng nói Việt – Anh ~3,5 s mỗi lượt, 0,05–0,28 USD một buổi.</li>
-              <li>CV +12,3 và Inspector +28,1 điểm % so với baseline không LLM.</li>
-              <li>Giám sát 2 lớp cả 3 vòng; hơn 7.000 test tự động.</li>
+              <li>Quy trình 3 vòng có bước duyệt của HR, đáp ứng đủ các chức năng trong đề cương.</li>
+              <li>Hệ đa tác tử vận hành ổn định: máy trạng thái điều khiển luồng, LLM xử lý ngôn ngữ, mã kiểm tra trích dẫn và điểm.</li>
+              <li>Phỏng vấn giọng nói Việt – Anh, mỗi lượt khoảng 3,5 giây, chi phí 0,05–0,28 USD một buổi.</li>
+              <li>Phân tích CV và bộ chấm vượt cách làm không dùng LLM lần lượt 12,3 và 28,1 điểm %.</li>
+              <li>Giám sát hai lớp cho cả 3 vòng; hơn 7.000 test tự động.</li>
             </ul>
           </Card>
-          <Card at={2} icon="layers" eyebrow="HẠN CHẾ" title="Còn lại">
+          <Card at={2} icon="layers" eyebrow="HẠN CHẾ" title="Những điểm cần cải thiện">
             <ul className="list">
-              <li>Một máy chủ, backend một tiến trình, phụ thuộc API LLM và STT.</li>
-              <li>Chưa có người chấm chuyên môn và ứng viên thật.</li>
-              <li>Guard còn chặn nhầm 27% câu tốt.</li>
-              <li>WER câu nhiều thuật ngữ IT vẫn 37,5%.</li>
-              <li>E2E giọng nói còn thủ công; chỉ 1 tài khoản HR.</li>
+              <li>Chạy trên một máy chủ, backend một tiến trình; phụ thuộc API bên ngoài cho LLM và STT.</li>
+              <li>Chưa có người chấm chuyên môn và buổi phỏng vấn với ứng viên thật.</li>
+              <li>Guard vẫn chặn nhầm 27% câu hỏi tốt.</li>
+              <li>Câu có nhiều thuật ngữ IT vẫn có WER 37,5%.</li>
+              <li>Kiểm thử đầu cuối giọng nói còn thủ công; mới có một tài khoản HR.</li>
             </ul>
           </Card>
         </Row>
@@ -876,13 +876,13 @@ function Closing() {
         <p className="sub">VoxHire · Nhóm C40 · PTIT TP. Hồ Chí Minh · 2026</p>
       </div>
       <div className="dcards">
-        <In at={1} className="dcard"><b>Hạ tầng & độ trễ</b><span>Nhiều máy chủ, tách trạng thái ra CSDL; sinh câu và kiểm duyệt song song, phát âm thanh sớm.</span></In>
-        <In at={2} className="dcard"><b>Tiếng Việt & dữ liệu thật</b><span>Tinh chỉnh nhận dạng cho phỏng vấn kỹ thuật; đánh giá với người chấm chuyên môn và buổi thật.</span></In>
-        <In at={3} className="dcard"><b>Mở rộng nghiệp vụ</b><span>Nhiều tài khoản, vai trò, tổ chức; tích hợp lịch và ATS; thêm ngôn ngữ phỏng vấn.</span></In>
+        <In at={1} className="dcard"><b>Hạ tầng và độ trễ</b><span>Chạy trên nhiều máy chủ, đưa trạng thái vào cơ sở dữ liệu; sinh câu và kiểm duyệt song song để AI phản hồi nhanh hơn.</span></In>
+        <In at={2} className="dcard"><b>Tiếng Việt và dữ liệu thật</b><span>Tinh chỉnh nhận dạng giọng nói cho phỏng vấn kỹ thuật; đánh giá lại với người chấm chuyên môn và ứng viên thật.</span></In>
+        <In at={3} className="dcard"><b>Mở rộng nghiệp vụ</b><span>Hỗ trợ nhiều tài khoản, vai trò và tổ chức; tích hợp lịch và ATS; thêm ngôn ngữ phỏng vấn.</span></In>
       </div>
       <In at={4} className="next">
         <span className="gn-bar-label">CẢM ƠN</span>
-        <div className="gn-step"><div className="t">Xin cảm ơn thầy cô và hội đồng đã lắng nghe. Mời hội đồng đặt câu hỏi.</div></div>
+        <div className="gn-step"><div className="t">Xin cảm ơn quý thầy cô và hội đồng đã lắng nghe. Nhóm rất mong nhận được câu hỏi và góp ý.</div></div>
       </In>
     </Page>
   );
