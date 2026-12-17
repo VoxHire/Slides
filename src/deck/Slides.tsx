@@ -4,8 +4,6 @@ import type { IconName } from "../kit";
 import "./deck.css";
 import { BRAND } from "./brand";
 import { SCENES } from "./scenes";
-import repSummary from "./assets/shots/rep-summary.jpg";
-import repP2 from "./assets/shots/rep-phase2.jpg";
 
 /** Glass card with an icon tile and a title, then free content. */
 function Card({ icon, title, eyebrow, at, children, style }: {
@@ -23,15 +21,6 @@ function Card({ icon, title, eyebrow, at, children, style }: {
   return at === undefined
     ? <article className="gn-glass gn-pad card" style={style}>{inner}</article>
     : <In at={at} as="article" className="gn-glass gn-pad card" style={style}>{inner}</In>;
-}
-
-function Shot({ src, cap, className, at }: { src: string; cap: ReactNode; className?: string; at: number }) {
-  return (
-    <In at={at} as="figure" className={"shot " + (className ?? "")}>
-      <div className="img"><img src={src} alt="" /></div>
-      <figcaption>{cap}</figcaption>
-    </In>
-  );
 }
 
 /* ─── 1. Bìa ────────────────────────────────────────────── */
@@ -175,7 +164,118 @@ function Architecture() {
   );
 }
 
-/* ─── 5. Đầu vào tiếng Anh ──────────────────────────────── */
+/* ─── 5. Cơ sở dữ liệu ──────────────────────────────────── */
+
+type Ent = [string, number, number, string?];
+const ERD_W = 150, ERD_H = 38, RX = 610, RW = 170;
+const ERD_LEFT: Ent[] = [
+  ["users", 10, 20, "tài khoản HR"], ["candidates", 10, 201, "ứng viên"], ["question_sets", 10, 382, "bộ câu hỏi"],
+  ["case_decisions", 190, 90], ["cases", 190, 201, "hồ sơ ứng tuyển"], ["activity_log", 190, 312, "nhật ký kiểm toán"],
+  ["problems", 380, 394, "ngân hàng đề"],
+];
+const ERD_RIGHT = ["reschedule_requests", "recording_parts", "answers", "transcript_lines",
+  "participants", "session_scorecards", "session_notes", "segments"];
+
+function ErdBox({ name, x, y, w = ERD_W, h = ERD_H, sub, hub }: { name: string; x: number; y: number; w?: number; h?: number; sub?: string; hub?: boolean }) {
+  return (
+    <g className={"ent" + (hub ? " hub" : "")}>
+      <rect x={x} y={y} width={w} height={h} rx={9} />
+      <text x={x + w / 2} y={y + (sub ? h / 2 - 3 : h / 2 + 5)} className="n">{name}</text>
+      {sub ? <text x={x + w / 2} y={y + h / 2 + 12} className="s">{sub}</text> : null}
+    </g>
+  );
+}
+
+function Erd() {
+  const ry = (i: number) => 8 + i * 54;
+  return (
+    <svg viewBox="0 0 840 440" className="erd-svg" role="img" aria-label="Mô hình thực thể liên kết của cơ sở dữ liệu voxhire">
+      <g className="fk">
+        <path d="M160 220 H190" /><path d="M265 201 V128" /><path d="M340 220 H380" />
+        <path d="M530 220 H570 V27" /><path d="M570 220 V397" />
+        {ERD_RIGHT.map((n, i) => <path key={n} d={`M570 ${i === 7 ? 397 : ry(i) + 19} H${RX}`} />)}
+      </g>
+      <g className="lg">
+        <path d="M265 239 V312" /><path d="M530 413 H610" />
+        <path d="M780 249 H800 V297 H780" /><path d="M780 237 H825 V345 H780" /><path d="M780 405 H800 V357 H780" />
+      </g>
+      <text x={360} y={212} className="card">1 – 3</text>
+      {ERD_LEFT.map(([n, x, y, sub]) => <ErdBox key={n} name={n} x={x} y={y} sub={sub} />)}
+      <ErdBox name="sessions" x={380} y={190} h={60} sub="vòng phỏng vấn" hub />
+      {ERD_RIGHT.map((n, i) => <ErdBox key={n} name={n} x={RX} y={ry(i)} w={RW} />)}
+    </svg>
+  );
+}
+
+function Database() {
+  const orch: [string, string][] = [
+    ["Buổi AI", "open_sessions, finished_sessions, event_replies"],
+    ["Webhook", "webhook_outbox, webhook_dead"],
+    ["Chấm điểm", "grading_jobs (hàng đợi có lease)"],
+    ["LangGraph", "checkpoints, checkpoint_blobs, checkpoint_writes"],
+  ];
+  return (
+    <Page>
+      <Head title="Cơ sở dữ liệu" section="KIẾN TRÚC" lead="Hai CSDL PostgreSQL 16: voxhire cho nghiệp vụ, orchestrator cho trạng thái của buổi AI." />
+      <Body>
+        <Row grow>
+          <article className="gn-glass gn-pad card erd" style={{ flex: 2.5 }}>
+            <div className="erd-head"><span className="gn-eyebrow">CSDL VOXHIRE · 16 BẢNG</span>
+              <span className="erd-key"><i className="k-fk" />khóa ngoại (1 – n)<i className="k-lg" />liên kết logic</span></div>
+            <Erd />
+          </article>
+          <Card at={1} icon="volume" eyebrow="CSDL ORCHESTRATOR" title="Trạng thái buổi AI" style={{ flex: 1 }}>
+            <ul className="list sm">
+              {orch.map(([a, b]) => <li key={a}><b>{a}</b>: {b}</li>)}
+            </ul>
+          </Card>
+        </Row>
+        <Band>CSDL orchestrator chỉ liên kết logic qua mã buổi; dữ liệu tự xóa sau 30 ngày.</Band>
+      </Body>
+    </Page>
+  );
+}
+
+/* ─── 6. Công nghệ ──────────────────────────────────────── */
+
+function Tech() {
+  const stack: [string, string][] = [
+    ["Giao diện", "React 19, Vite, Monaco Editor, livekit-client, Yjs"],
+    ["Backend", "Python 3.12, FastAPI, SQLAlchemy 2.0, PostgreSQL 16"],
+    ["Tầng AI", "LangGraph, livekit-agents, Pydantic, OpenAI SDK"],
+    ["Sandbox", "code-runner: Python 3.12, Node, OpenJDK 17, g++ 12"],
+    ["Hạ tầng", "Docker Compose, nginx, LiveKit Cloud (WebRTC)"],
+    ["Kiểm thử", "pytest, node --test, jiwer (đo WER)"],
+  ];
+  const models: [string, ReactNode][] = [
+    ["LLM", <><b>gemma-4-31b-it</b> qua OpenRouter cho mọi tác tử; minimax-m3 dự phòng</>],
+    ["STT", <>Groq <b>whisper-large-v3</b> (Việt), <b>whisper-large-v3-turbo</b> (Anh)</>],
+    ["TTS", <><b>Kokoro</b> 82M (Anh); <b>VieNeu-TTS</b>, gTTS dự phòng (Việt)</>],
+    ["Lượt nói", <><b>Silero VAD</b>; turn detector đa ngôn ngữ của LiveKit (Anh)</>],
+    ["Gian lận (trình duyệt)", <>MediaPipe <b>Face Landmarker</b>: hướng đầu, mắt, số khuôn mặt</>],
+    ["Gian lận (máy chủ)", <>Face Landmarker, <b>BlazeFace</b> (đếm mặt), <b>EfficientDet-Lite2</b> (điện thoại)</>],
+  ];
+  return (
+    <Page>
+      <Head title="Công nghệ và mô hình sử dụng" section="KIẾN TRÚC" lead="Mô hình dùng qua API hoặc chạy trên CPU, nên máy chủ không cần GPU." />
+      <Body>
+        <Row grow>
+          <article className="gn-glass gn-pad card" style={{ flex: 1, padding: "16px 20px" }}>
+            <div className="gn-eyebrow">NỀN TẢNG</div>
+            <table className="tbl tech"><tbody>{stack.map(([a, b]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td></tr>)}</tbody></table>
+          </article>
+          <In at={1} as="article" className="gn-glass gn-pad card" style={{ flex: 1.3, padding: "16px 20px" }}>
+            <div className="gn-eyebrow">MÔ HÌNH AI</div>
+            <table className="tbl tech m"><tbody>{models.map(([a, b]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td></tr>)}</tbody></table>
+          </In>
+        </Row>
+        <In at={2} className="gn-mint gn-band"><i className="dot" /><p className="txt">Giám sát gian lận không dùng LLM: mô hình thị giác đánh dấu mốc, HR là người kết luận.</p></In>
+      </Body>
+    </Page>
+  );
+}
+
+/* ─── 7. Đầu vào tiếng Anh ──────────────────────────────── */
 
 function English() {
   const rows: [string, string, ReactNode][] = [
@@ -233,19 +333,24 @@ function Output() {
     <Page>
       <Head title="Đầu ra: báo cáo cho HR" section="KẾT QUẢ" lead="LLM chấm và viết nhận xét; điểm tổng, ngưỡng đạt và trích dẫn đều do mã kiểm tra lại." />
       <Body>
-        <div className="shots" style={{ gridTemplateColumns: "1fr 1.15fr" }}>
-          <Card icon="chart" eyebrow="SAU KHI BUỔI KẾT THÚC" title="Từ transcript đến báo cáo" style={{ gridRow: "1 / 3" }}>
+        <Row grow>
+          <Card icon="chart" eyebrow="SAU KHI BUỔI KẾT THÚC" title="Từ transcript đến báo cáo" style={{ flex: 1.1 }}>
             <ol className="list sm">
               <li><b>Đóng gói bằng chứng</b>: transcript có mốc thời gian, câu hỏi, câu hỏi thêm; bỏ họ tên, email, số điện thoại.</li>
               <li><b>Inspector chấm</b> (LLM, nhiệt độ 0): 5 tiêu chí, thang 0–5; trả lời đúng nhưng chung chung tối đa 3 điểm.</li>
               <li><b>Mã kiểm tra lại</b>: chỉ giữ trích dẫn khớp nguyên văn, tính S = Σw·s / Σw; đạt khi S ≥ 3,5 (70/100).</li>
               <li><b>Gửi về backend</b> qua webhook có thứ tự; HR được báo ngay khi báo cáo sẵn sàng.</li>
-              <li><b>Báo cáo song ngữ</b> Việt – Anh, kể cả khi buổi diễn ra bằng tiếng Anh.</li>
             </ol>
           </Card>
-          <Shot at={1} src={repP2} cap={<><b>Báo cáo vòng 2</b> · điểm từng câu, trích dẫn, câu hỏi thêm, ý còn thiếu</>} />
-          <Shot at={1} src={repSummary} cap={<><b>Báo cáo cuối</b> · tóm tắt 3 vòng, đề xuất, xuất PDF</>} />
-        </div>
+          <Card at={1} icon="notebook" eyebrow="HR NHẬN ĐƯỢC" title="Nội dung báo cáo" style={{ flex: 1 }}>
+            <ul className="list sm">
+              <li><b>Báo cáo vòng 2</b>: điểm từng tiêu chí và từng câu, trích dẫn nguyên văn mở đúng đoạn ghi hình, câu hỏi thêm, ý còn thiếu.</li>
+              <li><b>Điểm mạnh</b> (tiêu chí từ 4 điểm) và <b>điểm cần lưu ý</b> (từ 2 điểm trở xuống).</li>
+              <li><b>Mốc giám sát gian lận</b> kèm ảnh chụp để HR xác nhận hoặc bỏ qua.</li>
+              <li><b>Báo cáo cuối</b>: tóm tắt 3 vòng, đề xuất, quyết định của HR, xuất PDF; luôn có bản Việt và Anh.</li>
+            </ul>
+          </Card>
+        </Row>
         <In at={2} className="gn-mint gn-band"><i className="dot" /><p className="txt">Đề xuất cuối theo luật: trượt vòng nào thì Từ chối, mọi vòng từ 70 điểm thì Tuyển, còn lại Giữ lại. HR quyết định; thư gửi ứng viên không kèm điểm.</p></In>
       </Body>
     </Page>
@@ -283,6 +388,8 @@ export default function Slides() {
       <Slide steps={1}><Survey /></Slide>
       <Slide steps={4}><Rounds /></Slide>
       <Slide steps={5}><Architecture /></Slide>
+      <Slide steps={1}><Database /></Slide>
+      <Slide steps={2}><Tech /></Slide>
       <Slide steps={1}><English /></Slide>
       <Slide steps={6}><EnglishTurn /></Slide>
       <Slide steps={2}><Output /></Slide>

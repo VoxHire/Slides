@@ -201,3 +201,24 @@ html,body{background:#120403}
 .lat-key .sw{width:14px;height:14px;border-radius:4px}
 .lat-key .tot{margin-left:auto;font-weight:800;color:var(--green-600)}
 .theme-forest .cover-logo{left:auto;right:100px}
+
+/* ERD */
+.erd{display:flex;flex-direction:column;gap:6px;min-height:0}
+.erd-head{display:flex;justify-content:space-between;align-items:center}
+.erd-key{display:flex;align-items:center;gap:8px;font:600 14px/1 var(--font-sans);color:var(--text-muted)}
+.erd-key i{display:inline-block;width:26px;height:0;border-top:2.5px solid var(--green-500);margin-left:8px}
+.erd-key i.k-lg{border-top-style:dashed;border-color:var(--green-400)}
+.erd-svg{flex:1;min-height:0;width:100%}
+.erd-svg .fk path{fill:none;stroke:var(--green-500);stroke-width:2}
+.erd-svg .lg path{fill:none;stroke:var(--green-400);stroke-width:2;stroke-dasharray:6 5}
+.erd-svg .ent rect{fill:#fff;stroke:var(--green-300);stroke-width:1.5}
+.erd-svg .ent text{text-anchor:middle}
+.erd-svg .ent .n{font:700 14px var(--font-mono);fill:var(--ink-card)}
+.erd-svg .ent .s{font:500 11.5px var(--font-sans);fill:var(--text-muted)}
+.erd-svg .hub rect{fill:var(--green-500);stroke:var(--green-600)}
+.erd-svg .hub .n,.erd-svg .hub .s{fill:#fff}
+.erd-svg .card{font:800 13px var(--font-sans);fill:var(--green-600);text-anchor:middle}
+.tbl.tech{font-size:16px}
+.tbl.tech td{padding:7px 8px}
+.tbl.tech td:first-child{width:110px;white-space:nowrap}
+.tbl.tech.m td:first-child{width:180px}
