@@ -149,9 +149,9 @@ function Architecture() {
           <Caption items={[
             { t: "Toàn cảnh", d: "Mỗi dịch vụ chạy trong một container; máy phát triển và máy chủ dùng chung một tệp docker-compose.yml." },
             { t: "Một điểm truy cập", d: <>Người dùng chỉ làm việc với <code>frontend</code>: nginx trả giao diện và chuyển các yêu cầu <code>/api</code> sang backend.</> },
-            { t: "Lõi nghiệp vụ", d: <>Backend FastAPI giữ mọi trạng thái và quyền truy cập: 87 endpoint, 16 bảng PostgreSQL; <code>code-runner</code> chạy mã ứng viên, không có Internet.</> },
-            { t: "Tầng AI", d: <>Orchestrator điều khiển buổi sàng lọc, worker lo việc nghe và nói, <code>ai-services</code> là cầu nối REST. Kết quả gửi về backend qua webhook.</> },
-            { t: "Dịch vụ bên ngoài", d: "Tầng AI gọi LLM qua OpenRouter và STT qua Groq; LiveKit Cloud chuyển âm thanh, hình ảnh. Máy chủ không cần GPU." },
+            { t: "Lõi nghiệp vụ", d: <>Backend FastAPI giữ mọi trạng thái và quyền truy cập: 90 endpoint, 17 bảng PostgreSQL; <code>code-runner</code> chạy mã ứng viên, không có Internet.</> },
+            { t: "Tầng AI", d: <>Orchestrator điều khiển buổi sàng lọc và gọi LLM để sinh câu hỏi, chấm điểm; worker chỉ nghe và nói; <code>ai-services</code> là cầu nối REST. Kết quả gửi về backend qua webhook.</> },
+            { t: "Dịch vụ bên ngoài", d: "Tầng AI gọi LLM qua OpenRouter, worker gọi STT qua Groq; LiveKit Cloud chuyển âm thanh, hình ảnh. Máy chủ không cần GPU." },
             { t: "Khi tắt AI", d: "Nếu tắt toàn bộ tầng AI, vòng sàng lọc chuyển sang trả lời trên trình duyệt và được backend chấm bằng luật cố định." },
           ]} />
           <div className="legend gn-glass">
@@ -275,58 +275,72 @@ function Tech() {
   );
 }
 
-/* ─── 7. Đầu vào tiếng Anh ──────────────────────────────── */
+/* ─── 7. Một lượt hỏi đáp ───────────────────────────────── */
 
-function English() {
-  const rows: [string, string, ReactNode][] = [
-    ["Ngôn ngữ buổi", "HR chọn tiếng Việt", <>HR chọn <b>tiếng Anh</b>: thư mời, trang ứng viên, lời thoại AI</>],
-    ["Nhận dạng giọng nói", "Groq whisper-large-v3", <><b>whisper-large-v3-turbo</b> (nhanh hơn khoảng 8 lần)</>],
-    ["Xác định hết lượt", "Im lặng 1,5 giây", <><b>Turn detector</b> của LiveKit đoán ứng viên đã nói xong</>],
-    ["Sửa thuật ngữ IT", "Có (ASR fix)", <>Không dùng</>],
-    ["Orchestrator", "Prompt, câu soạn sẵn tiếng Việt", <><b>Prompt, câu soạn sẵn, nhận diện ý định</b> tiếng Anh</>],
-    ["Guard kiểm duyệt", "Luật tiếng Việt", <>Luật tiếng Anh, <b>chặn câu lẫn tiếng Việt</b></>],
-    ["Đọc câu hỏi (TTS)", "VieNeu-TTS, gTTS dự phòng", <><b>Kokoro</b> (82 triệu tham số, chạy CPU)</>],
-  ];
+function VietnameseTurn() {
   return (
     <Page>
-      <Head title="Đầu vào tiếng Anh: hệ thống thay đổi gì" section="LUỒNG XỬ LÝ" lead="Luồng xử lý giữ nguyên; chỉ những thành phần phụ thuộc ngôn ngữ được đổi theo hồ sơ." />
-      <Body>
-        <div className="gn-glass gn-pad" style={{ padding: "10px 22px" }}>
-          <table className="tbl cmp">
-            <thead><tr><th style={{ width: 230 }}>Thành phần</th><th style={{ width: 300 }}>Buổi tiếng Việt</th><th className="vx">Buổi tiếng Anh</th></tr></thead>
-            <tbody>{rows.map(([a, b, c]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td><td className="vx">{c}</td></tr>)}</tbody>
-          </table>
-        </div>
-        <In at={1} className="gn-mint gn-band"><i className="dot" /><p className="txt">Mọi thành phần đọc ngôn ngữ từ hồ sơ chứ không tự đoán, nên ứng viên chen vài từ tiếng Việt cũng không làm buổi đổi ngôn ngữ giữa chừng.</p></In>
-      </Body>
-    </Page>
-  );
-}
-
-function EnglishTurn() {
-  return (
-    <Page>
-      <Head title="Một lượt hỏi đáp bằng tiếng Anh" section="LUỒNG XỬ LÝ" lead="Worker chỉ nghe và nói, không gọi LLM; AI nói gì và khi nào là do Orchestrator quyết định." />
+      <Head title="Một lượt hỏi đáp bằng tiếng Việt" section="LUỒNG XỬ LÝ" lead="Worker chỉ nghe và nói, không gọi LLM; AI nói gì và khi nào là do Orchestrator quyết định." />
       <Body>
         <Row grow>
-          <Scene3D def={SCENES.turnEn} style={{ flex: 1, height: "100%" }}
-            label="Sơ đồ 3D: giọng ứng viên qua LiveKit tới worker; worker gọi Whisper turbo trên Groq, gửi văn bản cho Orchestrator; LiveInterview sinh câu bằng LLM với prompt tiếng Anh và Guard; Orchestrator trả câu cho worker đọc bằng Kokoro." />
+          <Scene3D def={SCENES.turn} style={{ flex: 1, height: "100%" }}
+            label="Sơ đồ 3D: giọng ứng viên qua LiveKit tới worker; worker gọi Whisper large-v3 trên Groq, gửi văn bản cho Orchestrator; LiveInterview sinh câu bằng LLM với prompt tiếng Việt và Guard; Orchestrator trả câu cho worker đọc bằng TTS." />
           <Steps label="TỪNG BƯỚC" items={[
             { t: "Nghe", d: "Âm thanh từ micro đi qua LiveKit tới worker; Silero VAD tách những đoạn có tiếng nói." },
-            { t: "Nhận dạng", d: <>Groq <code>whisper-large-v3-turbo</code> chuyển giọng nói thành văn bản; song song, cả lượt được nhận dạng lại với từ vựng lấy từ JD và CV.</> },
-            { t: "Chốt lượt", d: "Turn detector đọc câu vừa nhận dạng; khi ứng viên đã nói trọn ý, worker chốt lượt. Ứng viên không thể ngắt lời AI." },
-            { t: "Gửi Orchestrator", d: <>Sự kiện <code>candidate_spoke</code> vào máy trạng thái; Orchestrator nhận diện ý định (“I don't know”, xin gợi ý…) rồi chọn câu soạn sẵn hay sinh câu mới.</> },
-            { t: "Sinh câu và kiểm duyệt", d: "LiveInterview dùng prompt tiếng Anh, LLM gemma-4-31b-it viết câu hỏi; Guard chặn câu lỗi hoặc lẫn tiếng Việt, bị chặn thì dùng câu an toàn." },
-            { t: "Nói", d: <>Lệnh <code>say</code> về worker để Kokoro đọc; đọc xong worker báo <code>agent_spoke</code> để tính thời gian im lặng từ lúc ứng viên nghe hết câu.</> },
+            { t: "Nhận dạng", d: <>Groq <code>whisper-large-v3</code> chuyển giọng nói thành văn bản; song song, cả lượt được nhận dạng lại với từ vựng lấy từ JD và CV, nhờ đó thuật ngữ IT đúng từ 50,8% lên 83,3% (50 câu giọng thật).</> },
+            { t: "Chốt lượt", d: "Bộ đoán hết lượt của LiveKit chưa hỗ trợ tiếng Việt, nên worker chốt lượt khi ứng viên im lặng 1,5 giây. Mặc định ứng viên không ngắt lời AI." },
+            { t: "Gửi Orchestrator", d: <>Văn bản qua lớp ASR fix, thay những từ nghe gần âm, rồi thành sự kiện <code>candidate_spoke</code> đi vào máy trạng thái; Orchestrator giao lượt cho LiveInterview.</> },
+            { t: "Sinh câu và kiểm duyệt", d: "LiveInterview nhận diện ý định (“em không biết”, xin gợi ý…) rồi chọn câu soạn sẵn hay sinh câu mới; LLM gemma-4-31b-it viết câu hỏi, Guard chặn câu lỗi, sinh lại một lần, vẫn bị chặn thì dùng câu an toàn." },
+            { t: "Nói", d: <>Lệnh <code>say</code> về worker để đọc thành tiếng: VieNeu-TTS trên máy phát triển, gTTS trên máy chủ; đọc xong worker báo <code>agent_spoke</code> để tính thời gian im lặng từ lúc ứng viên nghe hết câu.</> },
           ]} />
         </Row>
-        <Band>Lặp lại tới khi hết câu hỏi hoặc hết 30 phút; Orchestrator gửi lệnh end, worker rời phòng.</Band>
+        <Band>Chờ AI trả lời khoảng 3,5 giây (máy phát triển) đến 3,9 giây (máy chủ). Buổi tiếng Anh dùng chung luồng này, chỉ đổi STT, chốt lượt, prompt, Guard và TTS.</Band>
       </Body>
     </Page>
   );
 }
 
-/* ─── 6. Đầu ra ─────────────────────────────────────────── */
+/* ─── 6. Hệ đa tác tử ───────────────────────────────────── */
+
+function Agents() {
+  const agent = (at: number, icon: IconName, eyebrow: string, title: string, body: string, chips: string[]) => (
+    <Card key={title} at={at} icon={icon} eyebrow={eyebrow} title={title} style={{ flex: 1 }}>
+      <p className="gn-card-body sm">{body}</p>
+      <div className="chips">{chips.map((c) => <span key={c} className="gn-chip">{c}</span>)}</div>
+    </Card>
+  );
+  return (
+    <Page>
+      <Head title="Hệ đa tác tử trong VoxHire" section="TÁC TỬ AI" lead="Orchestrator điều khiển ba tác tử; hai tác tử còn lại chạy riêng." />
+      <Body>
+        <div className="agents">
+          <div className="ag-main">
+            <In at={1} className="gn-glass gn-pad ag-orch">
+              <Tile icon="tuning" />
+              <div>
+                <div className="gn-eyebrow">MÁY TRẠNG THÁI · CHẠY BẰNG MÃ</div>
+                <h3 className="gn-card-title">Orchestrator</h3>
+                <p className="gn-card-body sm">Giữ thời gian, thứ tự câu hỏi và trạng thái buổi; LLM không quyết định.</p>
+              </div>
+            </In>
+            <div className="ag-row">
+              {agent(2, "notebook", "TRƯỚC BUỔI", "Kế hoạch", "Đọc CV đối chiếu JD, gợi ý câu hỏi cho HR.", ["LLM"])}
+              {agent(2, "inference", "TRONG BUỔI", "Phỏng vấn", "Hỏi thêm, kiểm duyệt bằng Guard, nghe và nói.", ["LLM", "STT", "TTS"])}
+              {agent(2, "chart", "SAU BUỔI", "Chấm điểm", "Chấm 5 tiêu chí; mã kiểm trích dẫn và tính điểm.", ["LLM", "mã kiểm"])}
+            </div>
+          </div>
+          <div className="ag-side">
+            {agent(3, "code", "VÒNG 1", "Bài lập trình", "Kho 30 bài đã kiểm định, chấm bằng test ẩn.", ["không dùng LLM"])}
+            {agent(3, "shield", "CẢ 3 VÒNG", "Giám sát", "Đánh dấu đoạn đáng xem lại, không tự xử lý.", ["thị giác máy tính"])}
+          </div>
+        </div>
+        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Việc cần đúng tuyệt đối do mã giữ; LLM chỉ làm việc cần ngôn ngữ.</p></In>
+      </Body>
+    </Page>
+  );
+}
+
+/* ─── 7. Đầu ra ─────────────────────────────────────────── */
 
 function Output() {
   return (
@@ -357,7 +371,7 @@ function Output() {
   );
 }
 
-/* ─── 7. Kết ────────────────────────────────────────────── */
+/* ─── 8. Kết ────────────────────────────────────────────── */
 
 function Closing() {
   return (
@@ -390,8 +404,8 @@ export default function Slides() {
       <Slide steps={5}><Architecture /></Slide>
       <Slide steps={1}><Database /></Slide>
       <Slide steps={2}><Tech /></Slide>
-      <Slide steps={1}><English /></Slide>
-      <Slide steps={6}><EnglishTurn /></Slide>
+      <Slide steps={6}><VietnameseTurn /></Slide>
+      <Slide steps={3}><Agents /></Slide>
       <Slide steps={2}><Output /></Slide>
       <Slide steps={4}><Closing /></Slide>
     </Deck>

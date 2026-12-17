@@ -222,3 +222,14 @@ html,body{background:#120403}
 .tbl.tech td{padding:7px 8px}
 .tbl.tech td:first-child{width:110px;white-space:nowrap}
 .tbl.tech.m td:first-child{width:180px}
+
+/* agents slide */
+.agents{display:grid;grid-template-columns:2.7fr 1fr;gap:16px;flex:1;min-height:0}
+.ag-main{display:flex;flex-direction:column;gap:16px}
+.ag-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1}
+.ag-side{display:flex;flex-direction:column;gap:16px}
+.ag-orch{display:flex;align-items:center;gap:20px;flex:none;padding:18px 26px}
+.ag-orch .gn-card-body{margin:4px 0 0}
+.agents .card{padding:18px 20px;gap:10px}
+.agents .chips{margin-top:auto}
+.agents .gn-card-title{font-size:24px}
