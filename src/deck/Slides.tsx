@@ -142,18 +142,19 @@ function Rounds() {
 function Architecture() {
   return (
     <Page>
-      <Head title="Kiến trúc tổng thể" section="KIẾN TRÚC" lead="Năm dịch vụ lõi đã đủ chạy trọn quy trình; phần AI là lớp bổ sung, tắt đi hệ thống vẫn hoạt động." />
+      <Head title="Kiến trúc tổng thể" section="KIẾN TRÚC" lead="Phần lõi tự chạy trọn quy trình; phần AI là lớp bổ sung, tắt đi hệ thống vẫn hoạt động." />
       <Body>
-        <Scene3D def={SCENES.arch} flows={["all", "all", "ans", "syn", "syn", "ans"]} style={{ height: 372 }}
-          label="Sơ đồ 3D: HR, ứng viên, người phỏng vấn vào qua frontend; backend nối PostgreSQL, code-runner, SMTP và LiveKit; tầng AI gồm orchestrator, interview-agent, ai-services, STT và TTS chạy trên GPU, gọi LLM qua OpenRouter, Groq dự phòng cho STT; video lưu lên kho S3." />
+        <Scene3D def={SCENES.arch} flows={["all", "ans", "ans", "syn", "syn", "syn", "ans"]} style={{ height: 392 }}
+          label="Sơ đồ 3D: HR, người phỏng vấn, ứng viên vào qua frontend tới backend; backend nối PostgreSQL, code-runner, SMTP, Backblaze B2, LiveKit, orchestrator và ai-services; trình duyệt tải video thẳng lên Backblaze B2; interview-agent nối LiveKit, orchestrator, STT, TTS chạy GPU và Groq dự phòng; orchestrator và ai-services gọi LLM qua OpenRouter; orchestrator lưu checkpoint vào PostgreSQL." />
         <div className="cap-row">
           <Caption items={[
-            { t: "Toàn cảnh", d: "Mỗi dịch vụ chạy trong một container; máy phát triển và máy chủ dùng chung một tệp docker-compose.yml." },
-            { t: "Một điểm truy cập", d: <>Người dùng chỉ làm việc với <code>frontend</code>: nginx trả giao diện và chuyển các yêu cầu <code>/api</code> sang backend.</> },
-            { t: "Lõi nghiệp vụ", d: <>Backend FastAPI giữ mọi trạng thái và quyền truy cập: 102 endpoint, 17 bảng PostgreSQL; <code>code-runner</code> chạy code của ứng viên, không có Internet.</> },
-            { t: "Tầng AI", d: <>Orchestrator điều khiển buổi sàng lọc và gọi LLM để sinh câu hỏi, chấm điểm; worker chỉ nghe và nói; <code>ai-services</code> là REST bridge. Kết quả gửi về backend qua webhook.</> },
-            { t: "Dịch vụ bên ngoài", d: "LLM gọi qua OpenRouter; STT, TTS chạy trên GPU của máy chủ, Groq chỉ dự phòng cho STT; LiveKit Cloud chuyển âm thanh, hình ảnh; video lưu lên kho S3." },
-            { t: "Khi tắt AI", d: "Nếu tắt toàn bộ tầng AI, vòng sàng lọc chuyển sang trả lời trên trình duyệt và được backend chấm bằng luật cố định." },
+            { t: "Toàn cảnh", d: "Mỗi dịch vụ chạy trong một container, khai báo trong một tệp docker-compose.yml. Khung bên phải là nhóm AI, bật tắt được." },
+            { t: "Một điểm truy cập", d: <>Người dùng chỉ vào qua <code>frontend</code>: nginx trả giao diện và chuyển các yêu cầu <code>/api</code> sang backend.</> },
+            { t: "Lõi nghiệp vụ", d: <>Backend giữ mọi trạng thái và quyền truy cập; <code>code-runner</code> chạy code ứng viên, không có Internet. Trình duyệt tải video thẳng lên Backblaze B2 bằng presigned URL, không qua máy chủ.</> },
+            { t: "Cuộc gọi", d: <>Âm thanh, hình ảnh đi thẳng giữa trình duyệt và LiveKit. Backend tạo phòng và gọi worker <code>interview-agent</code> vào; worker nghe, nói bằng STT, TTS trên GPU, Groq dự phòng cho STT.</> },
+            { t: "Buổi sàng lọc", d: <>Backend tạo buổi ở <code>orchestrator</code>. FSM giữ luồng, gọi LLM để hỏi thêm, kiểm câu và chấm điểm, lưu checkpoint vào PostgreSQL rồi báo kết quả về backend qua webhook.</> },
+            { t: "Các tác vụ AI khác", d: <>Backend gọi <code>ai-services</code> qua REST để gợi ý câu hỏi, nhận xét code, xếp hạng ứng viên (dùng LLM) và kiểm lại video giám sát (dùng computer vision trên GPU).</> },
+            { t: "Khi tắt AI", d: "Vòng sàng lọc chuyển sang trả lời trên trình duyệt và được backend chấm bằng luật cố định; các vòng khác giữ nguyên." },
           ]} />
           <div className="legend gn-glass">
             <span><i className="sw sw-core" />VoxHire</span><span><i className="sw sw-client" />Người dùng</span><span><i className="sw sw-ext" />Bên ngoài</span>
@@ -173,7 +174,7 @@ function Tech() {
     ["Backend", "Python 3.12, FastAPI, SQLAlchemy 2.0, PostgreSQL 16"],
     ["Tầng AI", "LangGraph, livekit-agents, Pydantic, OpenAI SDK"],
     ["Sandbox", "code-runner: Python 3.12, Node, OpenJDK 17, g++ 12"],
-    ["Hạ tầng", "Docker Compose, nginx, LiveKit Cloud, kho S3, GitHub Actions"],
+    ["Hạ tầng", "Docker Compose, nginx, LiveKit Cloud, Backblaze B2, GitHub Actions"],
     ["Vận hành", "Grafana, Prometheus, Loki; bot Telegram"],
   ];
   const models: [string, ReactNode][] = [
@@ -213,14 +214,14 @@ function VietnameseTurn() {
       <Body>
         <Row grow>
           <Scene3D def={SCENES.turn} style={{ flex: 1, height: "100%" }}
-            label="Sơ đồ 3D: giọng ứng viên qua LiveKit tới worker; worker gọi Whisper turbo chạy trên GPU của máy chủ, gửi văn bản cho Orchestrator; LiveInterview sinh câu bằng LLM với prompt tiếng Việt và Guard; Orchestrator trả câu cho worker đọc bằng TTS." />
+            label="Sơ đồ 3D: giọng ứng viên qua LiveKit tới worker; worker gọi Whisper turbo trên GPU, gửi văn bản cho Orchestrator; Orchestrator lưu checkpoint, gọi LiveInterview sinh câu và kiểm bằng Guard với LLM; câu trả lời về worker, qua TTS thành âm thanh, worker phát lại qua LiveKit; tiến độ báo về backend cho HR." />
           <Steps label="TỪNG BƯỚC" items={[
             { t: "Nghe", d: "Âm thanh từ micro đi qua LiveKit tới worker; Silero VAD tách những đoạn có tiếng nói." },
             { t: "Nhận dạng", d: <><code>whisper-large-v3-turbo</code> trên GPU của máy chủ chuyển giọng nói thành văn bản (Groq dự phòng); song song, cả lượt được nhận dạng lại với từ vựng lấy từ JD và CV, nhờ đó thuật ngữ IT đúng từ 50,8% lên 83,3% (50 câu giọng thật).</> },
             { t: "Turn detection", d: "Turn detector của LiveKit chưa hỗ trợ tiếng Việt, nên worker coi là hết lượt khi ứng viên im lặng 1,5 giây. Mặc định ứng viên không ngắt lời AI." },
-            { t: "Gửi Orchestrator", d: <>Văn bản qua lớp ASR fix, thay những từ nghe gần âm, rồi thành event <code>candidate_spoke</code> đi vào state machine; Orchestrator giao lượt cho LiveInterview.</> },
-            { t: "Sinh câu và Guard", d: "LiveInterview nhận diện intent (“em không biết”, xin gợi ý…) rồi chọn câu soạn sẵn hay sinh câu mới; LLM gemma-4-31b-it viết câu hỏi, Guard chặn câu lỗi, sinh lại một lần, vẫn bị chặn thì dùng câu an toàn." },
-            { t: "Nói", d: <>Lệnh <code>say</code> về worker để đọc thành tiếng: VieNeu-TTS chạy trên GPU, gTTS dự phòng; đọc xong worker báo <code>agent_spoke</code> để tính thời gian im lặng từ lúc ứng viên nghe hết câu.</> },
+            { t: "Gửi Orchestrator", d: <>Văn bản qua lớp ASR fix, thay những từ nghe gần âm, rồi thành event <code>candidate_spoke</code> đi vào state machine; Orchestrator lưu checkpoint vào PostgreSQL rồi giao lượt cho LiveInterview.</> },
+            { t: "Sinh câu và Guard", d: "LiveInterview nhận diện intent (“em không biết”, xin gợi ý…) rồi chọn câu soạn sẵn hay sinh câu mới; LLM được gọi hai lần: viết câu, rồi Guard kiểm câu. Câu lỗi được sinh lại một lần, vẫn bị chặn thì dùng câu an toàn." },
+            { t: "Nói", d: <>Lệnh <code>say</code> về worker; VieNeu-TTS tạo âm thanh (gTTS dự phòng), worker phát vào phòng LiveKit rồi báo <code>agent_spoke</code>. Tiến độ gửi về backend qua webhook để HR theo dõi trực tiếp.</> },
           ]} />
         </Row>
         <Band>Chờ AI trả lời khoảng 3,5–3,9 giây. Buổi tiếng Anh dùng chung luồng này, chỉ đổi STT, turn detection, prompt, Guard và TTS.</Band>
@@ -286,26 +287,27 @@ function Output() {
   );
 }
 
-/* ─── 10. Hạ tầng ───────────────────────────────────────── */
+/* ─── 10. Giám sát ──────────────────────────────────────── */
 
 function Infra() {
   return (
     <Page>
-      <Head title="Hạ tầng và vận hành" section="TRIỂN KHAI" lead="VoxHire chạy trên một máy chủ có GPU, khai báo trong một tệp Docker Compose." />
+      <Head title="Giám sát hệ thống" section="VẬN HÀNH" lead="Grafana để xem, Telegram để báo; Grafana có lỗi thì cảnh báo vẫn được gửi." />
       <Body>
-        <Scene3D def={SCENES.infra} style={{ height: 372 }}
-          label="Sơ đồ 3D: người dùng vào qua gateway nginx tới nhóm service lõi gồm frontend, backend, code-runner, PostgreSQL; nhóm AI gồm orchestrator, interview-agent, STT, TTS và ai-services dùng GPU; Prometheus và Loki thu metrics, log cho Grafana và bot Telegram." />
+        <Scene3D def={SCENES.infra} flows={["all", "ans", "ans", "ans", "syn", "syn"]} style={{ height: 392 }}
+          label="Sơ đồ 3D ba luồng giám sát. Metrics: node-exporter, cAdvisor, gpu-exporter tới Prometheus rồi Grafana. Log: Alloy đọc log container, đẩy vào Loki, xem trên Grafana. Telegram: script watch kiểm tra máy chủ mỗi 60 giây và gửi cảnh báo vào group; bot nhận câu hỏi, đọc Loki và trạng thái máy chủ, nhờ LLM trả lời." />
         <div className="cap-row">
           <Caption items={[
-            { t: "Toàn cảnh", d: "Các service chia nhóm bằng profile: nhóm lõi luôn chạy, nhóm AI và gateway bật thêm khi cần." },
-            { t: "Gateway", d: "Người dùng chỉ đi vào qua gateway nginx bằng HTTPS. Gateway không restart khi deploy, nên lúc đó người dùng vẫn thấy trang maintenance." },
-            { t: "Nhóm lõi", d: <>Service tự restart khi gặp lỗi. <code>code-runner</code> ở internal network, không có Internet, nên code của ứng viên bị cô lập.</> },
-            { t: "Nhóm AI", d: "Whisper, Kokoro, VieNeu và phone detector D-FINE-S dùng chung GPU của máy chủ; LLM vẫn gọi qua API." },
-            { t: "Monitoring", d: "Dashboard Grafana gom metrics và log, chỉ mở trong mạng nội bộ của nhóm. Bot Telegram gửi alert, báo cáo ngày và đọc log để trả lời." },
+            { t: "Toàn cảnh", d: "Ba luồng chạy song song trên máy chủ: metrics, log và Telegram. Cả ba chỉ đọc, không can thiệp vào VoxHire." },
+            { t: "Metrics", d: "node-exporter đo CPU, RAM, ổ đĩa, mạng của máy chủ; cAdvisor đo từng container; gpu-exporter đo GPU. Prometheus lấy số liệu từ cả ba mỗi 15 giây." },
+            { t: "Log", d: "Alloy đọc log của mọi container qua Docker API, gắn label (project, service, level) rồi đẩy vào Loki." },
+            { t: "Dashboard", d: "Grafana truy vấn Prometheus và Loki, gom metrics và log trên một dashboard, chỉ mở được trong mạng riêng." },
+            { t: "Cảnh báo Telegram", d: <>Script <code>watch</code> kiểm tra container, log lỗi, deploy, web và GPU, gộp lỗi trùng rồi gửi vào group. Cảnh báo nhẹ ban đêm dồn vào báo cáo 07:00.</> },
+            { t: "Hỏi đáp trên Telegram", d: "Nhắc tên bot hoặc reply cảnh báo để hỏi. LLM chọn công cụ, bot đọc log từ Loki và trạng thái máy chủ, che thông tin nhạy cảm rồi trả lời ngay trong group." },
           ]} />
           <div className="legend gn-glass">
-            <span><i className="sw sw-core" />Service</span><span><i className="sw sw-data" />Dữ liệu</span><span><i className="sw sw-ext" />Bên ngoài</span>
-            <span><i className="ln" />Nghiệp vụ</span><span><i className="ln syn" />AI, monitoring</span><span className="hint">Kéo để xoay</span>
+            <span><i className="sw sw-core" />Công cụ</span><span><i className="sw sw-data" />Lưu trữ</span><span><i className="sw sw-ext" />Bên ngoài</span>
+            <span><i className="ln" />Metrics, log</span><span><i className="ln syn" />Telegram</span><span className="hint">Kéo để xoay</span>
           </div>
         </div>
       </Body>
@@ -361,12 +363,12 @@ export default function Slides() {
       <Slide><Cover /></Slide>
       <Slide steps={1}><Survey /></Slide>
       <Slide steps={4}><Rounds /></Slide>
-      <Slide steps={5}><Architecture /></Slide>
+      <Slide steps={6}><Architecture /></Slide>
       <Slide steps={2}><Tech /></Slide>
       <Slide steps={6}><VietnameseTurn /></Slide>
       <Slide steps={3}><Agents /></Slide>
       <Slide steps={2}><Output /></Slide>
-      <Slide steps={4}><Infra /></Slide>
+      <Slide steps={5}><Infra /></Slide>
       <Slide steps={6}><Deploy /></Slide>
       <Slide><Closing /></Slide>
     </Deck>

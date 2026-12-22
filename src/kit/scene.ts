@@ -22,7 +22,7 @@ export type Path = { g?: string; d: string; f: FlowKind; n?: number }; // d: "M 
 export type Step = { on: string[]; p?: string[] } | null;
 export type SceneDef = {
   W: number; H: number; rx: number; rz: number; k: number; ox?: number; oy?: number;
-  bare?: boolean; spin?: number; sway?: number;
+  bare?: boolean; arrows?: boolean; spin?: number; sway?: number;
   zones?: { x: number; y: number; w: number; d: number }[];
   blocks: Block[]; paths?: Path[]; steps?: Step[];
 };
@@ -98,12 +98,12 @@ export class Scene {
       return `<div class="${cls}" style="${s}"${g(b)}><i class="sh"></i><i class="f t">${top}</i><i class="f n"></i><i class="f s"></i><i class="f e"></i><i class="f w"></i></div>`;
     }).join("");
     const paths = (c.zones || []).map((r) => `<rect class="zone" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.d}" rx="22"/>`).join("")
-      + (c.paths || []).map((p) => `<path class="p f-${p.f}" d="${p.d}"${g(p)}/>`).join("");
+      + (c.paths || []).map((p) => `<path class="p f-${p.f}" d="${p.d}"${c.arrows ? ' marker-end="url(#arr)"' : ""}${g(p)}/>`).join("");
     const labels = c.blocks.filter((b) => b.t).map((b) => {
       const cls = ["lb", b.pos || "", b.fl ? "fl-" + b.fl : "", b.hi ? "hi" : "", b.cls || ""].join(" ");
       return `<div class="${cls}" style="--lift:${b.lift || 30}px"${g(b)}><b>${b.n ? `<span class="n">${esc(b.n)}</span>` : ""}${esc(b.t!)}</b>${b.s ? `<span>${esc(b.s)}</span>` : ""}</div>`;
     }).join("");
-    st.innerHTML = `<div class="board${c.bare ? " bare" : ""}" style="width:${c.W}px;height:${c.H}px"><svg class="floor" width="${c.W}" height="${c.H}" viewBox="0 0 ${c.W} ${c.H}" aria-hidden="true">${paths}</svg><div class="pls"></div>${blocks}</div><div class="lbls">${labels}</div>`;
+    st.innerHTML = `<div class="board${c.bare ? " bare" : ""}" style="width:${c.W}px;height:${c.H}px"><svg class="floor" width="${c.W}" height="${c.H}" viewBox="0 0 ${c.W} ${c.H}" aria-hidden="true">${c.arrows ? '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs>' : ""}${paths}</svg><div class="pls"></div>${blocks}</div><div class="lbls">${labels}</div>`;
     this.board = st.querySelector<HTMLElement>(".board")!;
     this.blks = [...st.querySelectorAll<HTMLElement>(".blk")];
     this.lbs = [...st.querySelectorAll<HTMLElement>(".lb")];
