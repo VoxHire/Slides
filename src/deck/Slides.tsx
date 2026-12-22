@@ -106,7 +106,7 @@ function Rounds() {
             <ul className="list sm">
               <li>60 phút gồm 15 phút trắc nghiệm và 45 phút lập trình, trọng số 40/60.</li>
               <li>Bài lập trình viết bằng Python, JavaScript, Java hoặc C++, chạy trong sandbox.</li>
-              <li>Đồng hồ do máy chủ giữ; test ẩn không bao giờ gửi xuống trình duyệt.</li>
+              <li>Đồng hồ do máy chủ giữ; AI nhận xét code, không tính điểm.</li>
             </ul>
           </In>
           <In at={2} as="article" className="gn-glass round ai">
@@ -115,7 +115,7 @@ function Rounds() {
             <span className="who">AI phỏng vấn bằng giọng nói tiếng Việt hoặc tiếng Anh</span>
             <ul className="list sm">
               <li>30 phút với bộ câu hỏi HR đã duyệt; AI hỏi thêm tối đa 3 câu.</li>
-              <li>HR có thể nghe ẩn và gửi thêm câu để AI đọc nguyên văn.</li>
+              <li>HR nghe ẩn, gửi thêm câu; AI trả lời câu hỏi ngược của ứng viên bằng ghi chú HR soạn trước.</li>
               <li>Báo cáo theo 5 tiêu chí; mỗi trích dẫn mở được đúng đoạn ghi hình.</li>
             </ul>
           </In>
@@ -144,14 +144,14 @@ function Architecture() {
       <Head title="Kiến trúc tổng thể" section="KIẾN TRÚC" lead="Năm dịch vụ lõi đã đủ chạy trọn quy trình; phần AI là lớp bổ sung, tắt đi hệ thống vẫn hoạt động." />
       <Body>
         <Scene3D def={SCENES.arch} flows={["all", "all", "ans", "syn", "syn", "ans"]} style={{ height: 372 }}
-          label="Sơ đồ 3D: HR, ứng viên, người phỏng vấn vào qua frontend; backend nối PostgreSQL, code-runner, SMTP và LiveKit; tầng AI gồm orchestrator, interview-agent, ai-services, TTS, gọi LLM qua OpenRouter và STT qua Groq." />
+          label="Sơ đồ 3D: HR, ứng viên, người phỏng vấn vào qua frontend; backend nối PostgreSQL, code-runner, SMTP và LiveKit; tầng AI gồm orchestrator, interview-agent, ai-services, STT và TTS chạy trên GPU, gọi LLM qua OpenRouter, Groq dự phòng cho STT; video lưu lên kho S3." />
         <div className="cap-row">
           <Caption items={[
             { t: "Toàn cảnh", d: "Mỗi dịch vụ chạy trong một container; máy phát triển và máy chủ dùng chung một tệp docker-compose.yml." },
             { t: "Một điểm truy cập", d: <>Người dùng chỉ làm việc với <code>frontend</code>: nginx trả giao diện và chuyển các yêu cầu <code>/api</code> sang backend.</> },
-            { t: "Lõi nghiệp vụ", d: <>Backend FastAPI giữ mọi trạng thái và quyền truy cập: 90 endpoint, 17 bảng PostgreSQL; <code>code-runner</code> chạy mã ứng viên, không có Internet.</> },
+            { t: "Lõi nghiệp vụ", d: <>Backend FastAPI giữ mọi trạng thái và quyền truy cập: 102 endpoint, 17 bảng PostgreSQL; <code>code-runner</code> chạy mã ứng viên, không có Internet.</> },
             { t: "Tầng AI", d: <>Orchestrator điều khiển buổi sàng lọc và gọi LLM để sinh câu hỏi, chấm điểm; worker chỉ nghe và nói; <code>ai-services</code> là cầu nối REST. Kết quả gửi về backend qua webhook.</> },
-            { t: "Dịch vụ bên ngoài", d: "Tầng AI gọi LLM qua OpenRouter, worker gọi STT qua Groq; LiveKit Cloud chuyển âm thanh, hình ảnh. Máy chủ không cần GPU." },
+            { t: "Dịch vụ bên ngoài", d: "LLM gọi qua OpenRouter; STT, TTS chạy trên GPU của máy chủ, Groq chỉ dự phòng cho STT; LiveKit Cloud chuyển âm thanh, hình ảnh; video lưu lên kho S3." },
             { t: "Khi tắt AI", d: "Nếu tắt toàn bộ tầng AI, vòng sàng lọc chuyển sang trả lời trên trình duyệt và được backend chấm bằng luật cố định." },
           ]} />
           <div className="legend gn-glass">
@@ -171,9 +171,9 @@ const ERD_W = 150, ERD_H = 38, RX = 610, RW = 170;
 const ERD_LEFT: Ent[] = [
   ["users", 10, 20, "tài khoản HR"], ["candidates", 10, 201, "ứng viên"], ["question_sets", 10, 382, "bộ câu hỏi"],
   ["case_decisions", 190, 90], ["cases", 190, 201, "hồ sơ ứng tuyển"], ["activity_log", 190, 312, "nhật ký kiểm toán"],
-  ["problems", 380, 394, "ngân hàng đề"],
+  ["problems", 380, 396, "ngân hàng đề"],
 ];
-const ERD_RIGHT = ["reschedule_requests", "recording_parts", "answers", "transcript_lines",
+const ERD_RIGHT = ["reschedule_requests", "recording_parts", "integrity_events", "answers", "transcript_lines",
   "participants", "session_scorecards", "session_notes", "segments"];
 
 function ErdBox({ name, x, y, w = ERD_W, h = ERD_H, sub, hub }: { name: string; x: number; y: number; w?: number; h?: number; sub?: string; hub?: boolean }) {
@@ -187,17 +187,17 @@ function ErdBox({ name, x, y, w = ERD_W, h = ERD_H, sub, hub }: { name: string; 
 }
 
 function Erd() {
-  const ry = (i: number) => 8 + i * 54;
+  const ry = (i: number) => 4 + i * 48;
   return (
-    <svg viewBox="0 0 840 440" className="erd-svg" role="img" aria-label="Mô hình thực thể liên kết của cơ sở dữ liệu voxhire">
+    <svg viewBox="0 0 840 440" className="erd-svg" role="img" aria-label="Mô hình thực thể liên kết của 17 bảng trong cơ sở dữ liệu voxhire">
       <g className="fk">
         <path d="M160 220 H190" /><path d="M265 201 V128" /><path d="M340 220 H380" />
-        <path d="M530 220 H570 V27" /><path d="M570 220 V397" />
-        {ERD_RIGHT.map((n, i) => <path key={n} d={`M570 ${i === 7 ? 397 : ry(i) + 19} H${RX}`} />)}
+        <path d="M530 220 H570 V23" /><path d="M570 220 V399" />
+        {ERD_RIGHT.map((n, i) => <path key={n} d={`M570 ${i === 8 ? 399 : ry(i) + 19} H${RX}`} />)}
       </g>
       <g className="lg">
-        <path d="M265 239 V312" /><path d="M530 413 H610" />
-        <path d="M780 249 H800 V297 H780" /><path d="M780 237 H825 V345 H780" /><path d="M780 405 H800 V357 H780" />
+        <path d="M265 239 V312" /><path d="M530 415 H610" />
+        <path d="M780 269 H800 V311 H780" /><path d="M780 257 H825 V353 H780" /><path d="M780 407 H800 V365 H780" />
       </g>
       <text x={360} y={212} className="card">1 – 3</text>
       {ERD_LEFT.map(([n, x, y, sub]) => <ErdBox key={n} name={n} x={x} y={y} sub={sub} />)}
@@ -220,7 +220,7 @@ function Database() {
       <Body>
         <Row grow>
           <article className="gn-glass gn-pad card erd" style={{ flex: 2.5 }}>
-            <div className="erd-head"><span className="gn-eyebrow">CSDL VOXHIRE · 16 BẢNG</span>
+            <div className="erd-head"><span className="gn-eyebrow">CSDL VOXHIRE · 17 BẢNG</span>
               <span className="erd-key"><i className="k-fk" />khóa ngoại (1 – n)<i className="k-lg" />liên kết logic</span></div>
             <Erd />
           </article>
@@ -244,20 +244,20 @@ function Tech() {
     ["Backend", "Python 3.12, FastAPI, SQLAlchemy 2.0, PostgreSQL 16"],
     ["Tầng AI", "LangGraph, livekit-agents, Pydantic, OpenAI SDK"],
     ["Sandbox", "code-runner: Python 3.12, Node, OpenJDK 17, g++ 12"],
-    ["Hạ tầng", "Docker Compose, nginx, LiveKit Cloud (WebRTC)"],
-    ["Kiểm thử", "pytest, node --test, jiwer (đo WER)"],
+    ["Hạ tầng", "Docker Compose, nginx, LiveKit Cloud, kho S3, GitHub Actions"],
+    ["Vận hành", "Grafana, Prometheus, Loki; bot Telegram"],
   ];
   const models: [string, ReactNode][] = [
     ["LLM", <><b>gemma-4-31b-it</b> qua OpenRouter cho mọi tác tử; minimax-m3 dự phòng</>],
-    ["STT", <>Groq <b>whisper-large-v3</b> (Việt), <b>whisper-large-v3-turbo</b> (Anh)</>],
-    ["TTS", <><b>Kokoro</b> 82M (Anh); <b>VieNeu-TTS</b>, gTTS dự phòng (Việt)</>],
+    ["STT", <><b>Whisper large-v3-turbo</b> trên GPU; Groq dự phòng</>],
+    ["TTS", <><b>Kokoro</b> 82M (Anh), <b>VieNeu-TTS</b> (Việt) trên GPU; gTTS dự phòng</>],
     ["Lượt nói", <><b>Silero VAD</b>; turn detector đa ngôn ngữ của LiveKit (Anh)</>],
     ["Gian lận (trình duyệt)", <>MediaPipe <b>Face Landmarker</b>: hướng đầu, mắt, số khuôn mặt</>],
-    ["Gian lận (máy chủ)", <>Face Landmarker, <b>BlazeFace</b> (đếm mặt), <b>EfficientDet-Lite2</b> (điện thoại)</>],
+    ["Gian lận (máy chủ)", <>Face Landmarker, <b>BlazeFace</b> (đếm mặt) trên CPU; <b>D-FINE-S</b> (điện thoại) trên GPU</>],
   ];
   return (
     <Page>
-      <Head title="Công nghệ và mô hình sử dụng" section="KIẾN TRÚC" lead="Mô hình dùng qua API hoặc chạy trên CPU, nên máy chủ không cần GPU." />
+      <Head title="Công nghệ và mô hình sử dụng" section="KIẾN TRÚC" lead="LLM gọi qua API; giọng nói và phát hiện điện thoại chạy trên GPU của máy chủ." />
       <Body>
         <Row grow>
           <article className="gn-glass gn-pad card" style={{ flex: 1, padding: "16px 20px" }}>
@@ -284,17 +284,17 @@ function VietnameseTurn() {
       <Body>
         <Row grow>
           <Scene3D def={SCENES.turn} style={{ flex: 1, height: "100%" }}
-            label="Sơ đồ 3D: giọng ứng viên qua LiveKit tới worker; worker gọi Whisper large-v3 trên Groq, gửi văn bản cho Orchestrator; LiveInterview sinh câu bằng LLM với prompt tiếng Việt và Guard; Orchestrator trả câu cho worker đọc bằng TTS." />
+            label="Sơ đồ 3D: giọng ứng viên qua LiveKit tới worker; worker gọi Whisper turbo chạy trên GPU của máy chủ, gửi văn bản cho Orchestrator; LiveInterview sinh câu bằng LLM với prompt tiếng Việt và Guard; Orchestrator trả câu cho worker đọc bằng TTS." />
           <Steps label="TỪNG BƯỚC" items={[
             { t: "Nghe", d: "Âm thanh từ micro đi qua LiveKit tới worker; Silero VAD tách những đoạn có tiếng nói." },
-            { t: "Nhận dạng", d: <>Groq <code>whisper-large-v3</code> chuyển giọng nói thành văn bản; song song, cả lượt được nhận dạng lại với từ vựng lấy từ JD và CV, nhờ đó thuật ngữ IT đúng từ 50,8% lên 83,3% (50 câu giọng thật).</> },
+            { t: "Nhận dạng", d: <><code>whisper-large-v3-turbo</code> trên GPU của máy chủ chuyển giọng nói thành văn bản (Groq dự phòng); song song, cả lượt được nhận dạng lại với từ vựng lấy từ JD và CV, nhờ đó thuật ngữ IT đúng từ 50,8% lên 83,3% (50 câu giọng thật).</> },
             { t: "Chốt lượt", d: "Bộ đoán hết lượt của LiveKit chưa hỗ trợ tiếng Việt, nên worker chốt lượt khi ứng viên im lặng 1,5 giây. Mặc định ứng viên không ngắt lời AI." },
             { t: "Gửi Orchestrator", d: <>Văn bản qua lớp ASR fix, thay những từ nghe gần âm, rồi thành sự kiện <code>candidate_spoke</code> đi vào máy trạng thái; Orchestrator giao lượt cho LiveInterview.</> },
             { t: "Sinh câu và kiểm duyệt", d: "LiveInterview nhận diện ý định (“em không biết”, xin gợi ý…) rồi chọn câu soạn sẵn hay sinh câu mới; LLM gemma-4-31b-it viết câu hỏi, Guard chặn câu lỗi, sinh lại một lần, vẫn bị chặn thì dùng câu an toàn." },
-            { t: "Nói", d: <>Lệnh <code>say</code> về worker để đọc thành tiếng: VieNeu-TTS trên máy phát triển, gTTS trên máy chủ; đọc xong worker báo <code>agent_spoke</code> để tính thời gian im lặng từ lúc ứng viên nghe hết câu.</> },
+            { t: "Nói", d: <>Lệnh <code>say</code> về worker để đọc thành tiếng: VieNeu-TTS chạy trên GPU, gTTS dự phòng; đọc xong worker báo <code>agent_spoke</code> để tính thời gian im lặng từ lúc ứng viên nghe hết câu.</> },
           ]} />
         </Row>
-        <Band>Chờ AI trả lời khoảng 3,5 giây (máy phát triển) đến 3,9 giây (máy chủ). Buổi tiếng Anh dùng chung luồng này, chỉ đổi STT, chốt lượt, prompt, Guard và TTS.</Band>
+        <Band>Chờ AI trả lời khoảng 3,5–3,9 giây. Buổi tiếng Anh dùng chung luồng này, chỉ đổi STT, chốt lượt, prompt, Guard và TTS.</Band>
       </Body>
     </Page>
   );
@@ -330,7 +330,7 @@ function Agents() {
             </div>
           </div>
           <div className="ag-side">
-            {agent(3, "code", "VÒNG 1", "Bài lập trình", "Kho 30 bài đã kiểm định, chấm bằng test ẩn.", ["không dùng LLM"])}
+            {agent(3, "code", "VÒNG 1", "Bài lập trình", "Kho 30 bài đã kiểm định, chấm bằng test ẩn.", ["test ẩn", "LLM chỉ nhận xét"])}
             {agent(3, "shield", "CẢ 3 VÒNG", "Giám sát", "Đánh dấu đoạn đáng xem lại, không tự xử lý.", ["thị giác máy tính"])}
           </div>
         </div>
@@ -362,6 +362,7 @@ function Output() {
               <li><b>Điểm mạnh</b> (tiêu chí từ 4 điểm) và <b>điểm cần lưu ý</b> (từ 2 điểm trở xuống).</li>
               <li><b>Mốc giám sát gian lận</b> kèm ảnh chụp để HR xác nhận hoặc bỏ qua.</li>
               <li><b>Báo cáo cuối</b>: tóm tắt 3 vòng, đề xuất, quyết định của HR, xuất PDF; luôn có bản Việt và Anh.</li>
+              <li><b>Xếp hạng ứng viên</b> cùng vị trí (phỏng vấn 0,55 · OA 0,20 · CV 0,25) và so sánh A/B, chỉ để gợi ý.</li>
             </ul>
           </Card>
         </Row>
