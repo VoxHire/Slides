@@ -372,7 +372,59 @@ function Output() {
   );
 }
 
-/* ─── 8. Kết ────────────────────────────────────────────── */
+/* ─── 10. Hạ tầng ───────────────────────────────────────── */
+
+function Infra() {
+  return (
+    <Page>
+      <Head title="Hạ tầng và vận hành" section="TRIỂN KHAI" lead="VoxHire chạy trên một máy chủ có GPU, khai báo trong một tệp Docker Compose." />
+      <Body>
+        <Scene3D def={SCENES.infra} style={{ height: 372 }}
+          label="Sơ đồ 3D: người dùng vào qua cổng nginx tới nhóm dịch vụ lõi gồm frontend, backend, code-runner, PostgreSQL; nhóm AI gồm orchestrator, interview-agent, STT, TTS và ai-services dùng GPU; Prometheus và Loki thu số đo, nhật ký cho Grafana và bot Telegram." />
+        <div className="cap-row">
+          <Caption items={[
+            { t: "Toàn cảnh", d: "Các dịch vụ chia nhóm bằng profile: nhóm lõi luôn chạy, nhóm AI và cổng công khai bật thêm khi cần." },
+            { t: "Một cổng công khai", d: "Người dùng chỉ đi vào qua cổng nginx bằng HTTPS. Cổng không khởi động lại khi deploy, nên luôn trả lời được, kể cả bằng trang bảo trì." },
+            { t: "Nhóm lõi", d: <>Dịch vụ tự khởi động lại khi gặp lỗi. <code>code-runner</code> ở mạng riêng, không có Internet, nên mã của ứng viên bị cô lập.</> },
+            { t: "Nhóm AI", d: "Whisper, Kokoro, VieNeu và bộ dò điện thoại D-FINE-S dùng chung GPU của máy chủ; LLM vẫn gọi qua API." },
+            { t: "Giám sát", d: "Grafana gom số đo và nhật ký, chỉ mở trong mạng nội bộ của nhóm. Bot Telegram gửi cảnh báo, báo cáo hằng ngày và trả lời câu hỏi từ nhật ký." },
+          ]} />
+          <div className="legend gn-glass">
+            <span><i className="sw sw-core" />Dịch vụ</span><span><i className="sw sw-data" />Dữ liệu</span><span><i className="sw sw-ext" />Bên ngoài</span>
+            <span><i className="ln" />Nghiệp vụ</span><span><i className="ln syn" />AI, giám sát</span><span className="hint">Kéo để xoay</span>
+          </div>
+        </div>
+      </Body>
+    </Page>
+  );
+}
+
+/* ─── 11. Quy trình deploy ──────────────────────────────── */
+
+function Deploy() {
+  return (
+    <Page>
+      <Head title="Quy trình deploy tự động" section="TRIỂN KHAI" lead="Hợp nhất vào stg là deploy, với điều kiện CI đạt hết và không có buổi phỏng vấn nào đang diễn ra." />
+      <Body>
+        <Row grow>
+          <Scene3D def={SCENES.deploy} style={{ flex: 1, height: "100%" }}
+            label="Sơ đồ 3D: pull request vào nhánh stg, CI chạy bảy công việc, runner trên máy chủ nhận lệnh, chờ buổi phỏng vấn kết thúc, dựng image, kiểm tra sức khỏe rồi chạy bản mới; lỗi thì quay lui bản trước." />
+          <Steps label="TỪNG BƯỚC" items={[
+            { t: "Pull request", d: <>Mỗi thay đổi nằm trên nhánh riêng, được review rồi hợp nhất vào <code>stg</code>.</> },
+            { t: "CI trên GitHub Actions", d: "7 công việc: tập lệnh, giao diện, kho đề, sandbox, backend, API trên container thật và lớp AI. Một công việc lỗi là không deploy." },
+            { t: "Runner tự quản", d: "Runner đặt ngay trên máy chủ nhận đúng commit vừa qua CI, nên không phải mở cổng SSH cho GitHub." },
+            { t: "Chờ buổi phỏng vấn", d: "Nếu có buổi đang diễn ra hoặc đang chấm, deploy chờ tới 45 phút mỗi lượt để không cắt ngang ứng viên." },
+            { t: "Dựng và khởi động lại", d: "Image mới được dựng khi bản cũ vẫn chạy; sau đó bật trang bảo trì và chỉ khởi động lại dịch vụ có thay đổi." },
+            { t: "Kiểm tra, lỗi thì quay lui", warn: true, d: "Backend và frontend phải trả lời được. Nếu không, hệ thống tự quay về commit trước và dựng lại." },
+          ]} />
+        </Row>
+        <Band>Nhánh <code>main</code> chỉ nhận <code>stg</code> khi bản trên máy chủ đã chạy ổn định và cả nhóm đồng ý.</Band>
+      </Body>
+    </Page>
+  );
+}
+
+/* ─── 12. Kết ────────────────────────────────────────────── */
 
 function Closing() {
   return (
@@ -408,6 +460,8 @@ export default function Slides() {
       <Slide steps={6}><VietnameseTurn /></Slide>
       <Slide steps={3}><Agents /></Slide>
       <Slide steps={2}><Output /></Slide>
+      <Slide steps={4}><Infra /></Slide>
+      <Slide steps={6}><Deploy /></Slide>
       <Slide steps={4}><Closing /></Slide>
     </Deck>
   );
