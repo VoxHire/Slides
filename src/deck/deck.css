@@ -202,22 +202,6 @@ html,body{background:#120403}
 .lat-key .tot{margin-left:auto;font-weight:800;color:var(--green-600)}
 .theme-forest .cover-logo{left:auto;right:100px}
 
-/* ERD */
-.erd{display:flex;flex-direction:column;gap:6px;min-height:0}
-.erd-head{display:flex;justify-content:space-between;align-items:center}
-.erd-key{display:flex;align-items:center;gap:8px;font:600 14px/1 var(--font-sans);color:var(--text-muted)}
-.erd-key i{display:inline-block;width:26px;height:0;border-top:2.5px solid var(--green-500);margin-left:8px}
-.erd-key i.k-lg{border-top-style:dashed;border-color:var(--green-400)}
-.erd-svg{flex:1;min-height:0;width:100%}
-.erd-svg .fk path{fill:none;stroke:var(--green-500);stroke-width:2}
-.erd-svg .lg path{fill:none;stroke:var(--green-400);stroke-width:2;stroke-dasharray:6 5}
-.erd-svg .ent rect{fill:#fff;stroke:var(--green-300);stroke-width:1.5}
-.erd-svg .ent text{text-anchor:middle}
-.erd-svg .ent .n{font:700 14px var(--font-mono);fill:var(--ink-card)}
-.erd-svg .ent .s{font:500 11.5px var(--font-sans);fill:var(--text-muted)}
-.erd-svg .hub rect{fill:var(--green-500);stroke:var(--green-600)}
-.erd-svg .hub .n,.erd-svg .hub .s{fill:#fff}
-.erd-svg .card{font:800 13px var(--font-sans);fill:var(--green-600);text-anchor:middle}
 .tbl.tech{font-size:16px}
 .tbl.tech td{padding:7px 8px}
 .tbl.tech td:first-child{width:110px;white-space:nowrap}
@@ -233,3 +217,30 @@ html,body{background:#120403}
 .agents .card{padding:18px 20px;gap:10px}
 .agents .chips{margin-top:auto}
 .agents .gn-card-title{font-size:24px}
+
+/* Backdrop slide: positions and sizes converted from the school's PPTX (1440pt wide -> 1280px) */
+.gn-slide.backdrop{position:relative;padding:0;background:#00002e url("./assets/backdrop/background.jpg") center/cover no-repeat;font-family:Arial,"Liberation Sans",sans-serif;font-weight:700;color:#fff;text-align:center}
+.bd-line{position:absolute;left:0;width:100%;margin:0;white-space:nowrap}
+.bd-most{position:absolute;left:90.7px;top:47.7px;width:104.7px;height:104.3px}
+.bd-ptit{position:absolute;left:1085.8px;top:40.1px;width:124.7px;height:124.7px;overflow:hidden}
+.bd-ptit img{position:absolute;left:-5.843%;top:-5.444%;width:115.796%;height:115.796%}
+.bd-org{top:36.7px;font-size:26.7px;line-height:40px;color:#DBEEF4}
+.bd-org b{display:block;font-size:31.1px}
+.bd-title{top:228.9px;font:700 62.2px/1.15 Arial,"Liberation Sans",sans-serif;letter-spacing:0;color:#EBBE52}
+.bd-system{top:312.8px;font-size:35.6px;line-height:44.4px}
+.bd-major{top:383.8px;font-size:44.4px;line-height:1.38}
+.bd-course{top:498.7px;font-size:32px;line-height:1.15;color:#EBBE52}
+.bd-date{top:646.6px;font-size:22.2px;line-height:37.3px;font-style:italic;color:#DBEEF4}
+
+/* Title-only cards and the closing slide */
+.rounds.titles .round{justify-content:center;gap:22px;padding:28px 30px}
+.rounds.titles .tag{font-size:19px;padding:11px 20px}
+.rounds.titles h3{font-size:38px;text-wrap:balance}
+.titles .card{justify-content:center;padding:28px 40px}
+.titles .card-head{gap:24px}
+.titles .gn-tile{width:76px;height:76px;border-radius:20px}
+.titles .gn-tile svg{width:40px;height:40px}
+.titles .card-head .gn-eyebrow{font-size:18px;margin-bottom:8px}
+.titles .gn-card-title{font-size:30px;text-wrap:balance}
+.closing{justify-content:center}
+.closing .thanks{margin:44px 0 0;font:600 30px/1.5 var(--font-sans);color:#fff}

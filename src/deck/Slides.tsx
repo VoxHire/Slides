@@ -4,10 +4,12 @@ import type { IconName } from "../kit";
 import "./deck.css";
 import { BRAND } from "./brand";
 import { SCENES } from "./scenes";
+import mostLogo from "./assets/backdrop/most.png";
+import ptitLogo from "./assets/backdrop/ptit.png";
 
 /** Glass card with an icon tile and a title, then free content. */
 function Card({ icon, title, eyebrow, at, children, style }: {
-  icon?: IconName; title: ReactNode; eyebrow?: string; at?: number; children: ReactNode; style?: CSSProperties;
+  icon?: IconName; title: ReactNode; eyebrow?: string; at?: number; children?: ReactNode; style?: CSSProperties;
 }) {
   const inner = (
     <>
@@ -21,6 +23,23 @@ function Card({ icon, title, eyebrow, at, children, style }: {
   return at === undefined
     ? <article className="gn-glass gn-pad card" style={style}>{inner}</article>
     : <In at={at} as="article" className="gn-glass gn-pad card" style={style}>{inner}</In>;
+}
+
+/* ─── Backdrop lễ bảo vệ (theo mẫu của Học viện) ────────── */
+
+function Backdrop() {
+  return (
+    <section className="gn-slide backdrop">
+      <img className="bd-most" src={mostLogo} alt="Bộ Khoa học và Công nghệ" />
+      <div className="bd-ptit"><img src={ptitLogo} alt="PTIT" /></div>
+      <div className="bd-line bd-org">BỘ KHOA HỌC VÀ CÔNG NGHỆ<b>HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG</b>CƠ SỞ TẠI THÀNH PHỐ HỒ CHÍ MINH</div>
+      <h1 className="bd-line bd-title">LỄ BẢO VỆ ĐỒ ÁN TỐT NGHIỆP</h1>
+      <div className="bd-line bd-system">HỆ ĐẠI HỌC CHÍNH QUY</div>
+      <div className="bd-line bd-major">NGÀNH CÔNG NGHỆ THÔNG TIN</div>
+      <div className="bd-line bd-course">KHÓA 2022 - 2027</div>
+      <div className="bd-line bd-date">TP. Hồ Chí Minh, ngày 23 tháng 12 năm 2026</div>
+    </section>
+  );
 }
 
 /* ─── 1. Bìa ────────────────────────────────────────────── */
@@ -37,7 +56,7 @@ function Cover() {
         <div className="cover-meta">
           <b>GVHD</b><span>TS. Nguyễn Thị Tuyết Hải</span>
           <b>Sinh viên</b><span>Hoàng Phi Long · N22DCCN048<br />Lâm Nhật Minh · N22DCCN052<br />Nguyễn Minh Triết · N22DCCN090</span>
-          <b>Lớp</b><span>D22CQCNPM01-N · Công nghệ phần mềm · 2022 – 2026</span>
+          <b>Lớp</b><span>D22CQCNPM01-N · Công nghệ phần mềm · 2022 – 2027</span>
         </div>
       </div>
       <Scene3D def={SCENES.cover} className="cover3d" />
@@ -98,36 +117,18 @@ function Rounds() {
     <Page>
       <Head title="Quy trình tuyển dụng 3 vòng" section="NGHIỆP VỤ" lead="HR nhập CV, JD và yêu cầu riêng; hệ thống tạo sẵn ba vòng, vòng sau chỉ mở khi HR chọn Đạt." />
       <Body>
-        <div className="rounds">
+        <div className="rounds titles">
           <In at={1} as="article" className="gn-glass round">
             <span className="tag">VÒNG 1 · OA</span>
             <h3>Bài đánh giá trực tuyến</h3>
-            <span className="who">Ứng viên tự làm, hệ thống chấm tự động</span>
-            <ul className="list sm">
-              <li>60 phút gồm 15 phút trắc nghiệm và 45 phút lập trình, trọng số 40/60.</li>
-              <li>Bài lập trình viết bằng Python, JavaScript, Java hoặc C++, chạy trong sandbox.</li>
-              <li>Đồng hồ do máy chủ giữ; AI nhận xét code, không tính điểm.</li>
-            </ul>
           </In>
           <In at={2} as="article" className="gn-glass round ai">
             <span className="tag">VÒNG 2 · AI</span>
             <h3>Phỏng vấn sàng lọc</h3>
-            <span className="who">AI phỏng vấn bằng giọng nói tiếng Việt hoặc tiếng Anh</span>
-            <ul className="list sm">
-              <li>30 phút với bộ câu hỏi HR đã duyệt; AI hỏi thêm tối đa 3 câu.</li>
-              <li>HR nghe ẩn, gửi thêm câu; AI trả lời câu hỏi ngược của ứng viên bằng ghi chú HR soạn trước.</li>
-              <li>Báo cáo theo 5 tiêu chí; mỗi trích dẫn mở được đúng đoạn ghi hình.</li>
-            </ul>
           </In>
           <In at={3} as="article" className="gn-glass round">
             <span className="tag">VÒNG 3 · HỘI ĐỒNG</span>
             <h3>Phỏng vấn trực tiếp</h3>
-            <span className="who">Tối đa 4 người phỏng vấn và 2 quan sát viên ẩn</span>
-            <ul className="list sm">
-              <li>Gọi video theo hai trạm Hỏi đáp và Lập trình, có sổ tay dùng chung.</li>
-              <li>Mỗi người nộp phiếu 4 tiêu chí, thang 1–5, kèm khuyến nghị.</li>
-              <li>Điểm vòng = round(20 × điểm trung bình các phiếu).</li>
-            </ul>
           </In>
         </div>
         <In at={4} className="gn-mint gn-band"><i className="dot" /><p className="txt">Sau mỗi vòng, HR chọn Đạt, Không đạt hoặc Giữ lại. AI chỉ chấm và gợi ý; quyết định tuyển luôn thuộc về HR.</p></In>
@@ -159,78 +160,6 @@ function Architecture() {
             <span><i className="ln" />Nghiệp vụ</span><span><i className="ln syn" />AI, thời gian thực</span><span className="hint">Kéo để xoay</span>
           </div>
         </div>
-      </Body>
-    </Page>
-  );
-}
-
-/* ─── 5. Cơ sở dữ liệu ──────────────────────────────────── */
-
-type Ent = [string, number, number, string?];
-const ERD_W = 150, ERD_H = 38, RX = 610, RW = 170;
-const ERD_LEFT: Ent[] = [
-  ["users", 10, 20, "tài khoản HR"], ["candidates", 10, 201, "ứng viên"], ["question_sets", 10, 382, "bộ câu hỏi"],
-  ["case_decisions", 190, 90], ["cases", 190, 201, "hồ sơ ứng tuyển"], ["activity_log", 190, 312, "audit log"],
-  ["problems", 380, 396, "ngân hàng đề"],
-];
-const ERD_RIGHT = ["reschedule_requests", "recording_parts", "integrity_events", "answers", "transcript_lines",
-  "participants", "session_scorecards", "session_notes", "segments"];
-
-function ErdBox({ name, x, y, w = ERD_W, h = ERD_H, sub, hub }: { name: string; x: number; y: number; w?: number; h?: number; sub?: string; hub?: boolean }) {
-  return (
-    <g className={"ent" + (hub ? " hub" : "")}>
-      <rect x={x} y={y} width={w} height={h} rx={9} />
-      <text x={x + w / 2} y={y + (sub ? h / 2 - 3 : h / 2 + 5)} className="n">{name}</text>
-      {sub ? <text x={x + w / 2} y={y + h / 2 + 12} className="s">{sub}</text> : null}
-    </g>
-  );
-}
-
-function Erd() {
-  const ry = (i: number) => 4 + i * 48;
-  return (
-    <svg viewBox="0 0 840 440" className="erd-svg" role="img" aria-label="Mô hình thực thể liên kết của 17 bảng trong cơ sở dữ liệu voxhire">
-      <g className="fk">
-        <path d="M160 220 H190" /><path d="M265 201 V128" /><path d="M340 220 H380" />
-        <path d="M530 220 H570 V23" /><path d="M570 220 V399" />
-        {ERD_RIGHT.map((n, i) => <path key={n} d={`M570 ${i === 8 ? 399 : ry(i) + 19} H${RX}`} />)}
-      </g>
-      <g className="lg">
-        <path d="M265 239 V312" /><path d="M530 415 H610" />
-        <path d="M780 269 H800 V311 H780" /><path d="M780 257 H825 V353 H780" /><path d="M780 407 H800 V365 H780" />
-      </g>
-      <text x={360} y={212} className="card">1 – 3</text>
-      {ERD_LEFT.map(([n, x, y, sub]) => <ErdBox key={n} name={n} x={x} y={y} sub={sub} />)}
-      <ErdBox name="sessions" x={380} y={190} h={60} sub="vòng phỏng vấn" hub />
-      {ERD_RIGHT.map((n, i) => <ErdBox key={n} name={n} x={RX} y={ry(i)} w={RW} />)}
-    </svg>
-  );
-}
-
-function Database() {
-  const orch: [string, string][] = [
-    ["Buổi AI", "open_sessions, finished_sessions, event_replies"],
-    ["Webhook", "webhook_outbox, webhook_dead"],
-    ["Chấm điểm", "grading_jobs (queue có lease)"],
-    ["LangGraph", "checkpoints, checkpoint_blobs, checkpoint_writes"],
-  ];
-  return (
-    <Page>
-      <Head title="Cơ sở dữ liệu" section="KIẾN TRÚC" lead="Hai CSDL PostgreSQL 16: voxhire cho nghiệp vụ, orchestrator cho trạng thái của buổi AI." />
-      <Body>
-        <Row grow>
-          <article className="gn-glass gn-pad card erd" style={{ flex: 2.5 }}>
-            <div className="erd-head"><span className="gn-eyebrow">CSDL VOXHIRE · 17 BẢNG</span>
-              <span className="erd-key"><i className="k-fk" />foreign key (1 – n)<i className="k-lg" />liên kết logic</span></div>
-            <Erd />
-          </article>
-          <Card at={1} icon="volume" eyebrow="CSDL ORCHESTRATOR" title="Trạng thái buổi AI" style={{ flex: 1 }}>
-            <ul className="list sm">
-              {orch.map(([a, b]) => <li key={a}><b>{a}</b>: {b}</li>)}
-            </ul>
-          </Card>
-        </Row>
-        <Band>CSDL orchestrator chỉ liên kết logic qua mã buổi; dữ liệu tự xóa sau 30 ngày.</Band>
       </Body>
     </Page>
   );
@@ -344,27 +273,12 @@ function Agents() {
 
 function Output() {
   return (
-    <Page>
+    <Page className="titles">
       <Head title="Đầu ra: báo cáo cho HR" section="KẾT QUẢ" lead="LLM chấm và viết nhận xét; điểm tổng, ngưỡng đạt và trích dẫn đều do code kiểm tra lại." />
       <Body>
         <Row grow>
-          <Card icon="chart" eyebrow="SAU KHI BUỔI KẾT THÚC" title="Từ transcript đến báo cáo" style={{ flex: 1.1 }}>
-            <ol className="list sm">
-              <li><b>Đóng gói bằng chứng</b>: transcript có mốc thời gian, câu hỏi, câu hỏi thêm; bỏ họ tên, email, số điện thoại.</li>
-              <li><b>Inspector chấm</b> (LLM, temperature 0): 5 tiêu chí, thang 0–5; trả lời đúng nhưng chung chung tối đa 3 điểm.</li>
-              <li><b>Code kiểm tra lại</b>: chỉ giữ trích dẫn khớp nguyên văn, tính S = Σw·s / Σw; đạt khi S ≥ 3,5 (70/100).</li>
-              <li><b>Gửi về backend</b> qua webhook có thứ tự; HR được báo ngay khi báo cáo sẵn sàng.</li>
-            </ol>
-          </Card>
-          <Card at={1} icon="notebook" eyebrow="HR NHẬN ĐƯỢC" title="Nội dung báo cáo" style={{ flex: 1 }}>
-            <ul className="list sm">
-              <li><b>Báo cáo vòng 2</b>: điểm từng tiêu chí và từng câu, trích dẫn nguyên văn mở đúng đoạn ghi hình, câu hỏi thêm, ý còn thiếu.</li>
-              <li><b>Điểm mạnh</b> (tiêu chí từ 4 điểm) và <b>điểm cần lưu ý</b> (từ 2 điểm trở xuống).</li>
-              <li><b>Mốc giám sát gian lận</b> kèm ảnh chụp để HR xác nhận hoặc bỏ qua.</li>
-              <li><b>Báo cáo cuối</b>: tóm tắt 3 vòng, đề xuất, quyết định của HR, xuất PDF; luôn có bản Việt và Anh.</li>
-              <li><b>Xếp hạng ứng viên</b> cùng vị trí (phỏng vấn 0,55 · OA 0,20 · CV 0,25) và so sánh A/B, chỉ để gợi ý.</li>
-            </ul>
-          </Card>
+          <Card icon="chart" eyebrow="SAU KHI BUỔI KẾT THÚC" title="Từ transcript đến báo cáo" style={{ flex: 1.1 }} />
+          <Card at={1} icon="notebook" eyebrow="HR NHẬN ĐƯỢC" title="Nội dung báo cáo" style={{ flex: 1 }} />
         </Row>
         <In at={2} className="gn-mint gn-band"><i className="dot" /><p className="txt">Đề xuất cuối theo luật: trượt vòng nào thì Từ chối, mọi vòng từ 70 điểm thì Tuyển, còn lại Giữ lại. HR quyết định; thư gửi ứng viên không kèm điểm.</p></In>
       </Body>
@@ -428,22 +342,14 @@ function Deploy() {
 
 function Closing() {
   return (
-    <Page theme="forest">
+    <Page theme="forest" className="closing">
       <Logo dark />
       <div className="close-copy">
         <div className="t-eyebrow">TÓM LẠI</div>
         <h2>AI gợi ý,<br /><span className="gn-grad-text">con người quyết định.</span></h2>
         <p className="sub">VoxHire · Nhóm C40 · PTIT TP. Hồ Chí Minh · 2026</p>
+        <p className="thanks">Xin cảm ơn quý thầy cô và hội đồng đã lắng nghe.<br />Nhóm rất mong nhận được câu hỏi và góp ý.</p>
       </div>
-      <div className="dcards">
-        <In at={1} className="dcard"><b>Ba vòng, một quy trình</b><span>Bài OA chấm bằng test, AI phỏng vấn giọng nói, hội đồng phỏng vấn trực tiếp; HR duyệt sau mỗi vòng.</span></In>
-        <In at={2} className="dcard"><b>Song ngữ từ thiết kế</b><span>Tiếng Việt và tiếng Anh dùng chung một luồng; STT, turn detection, prompt, Guard và TTS đổi theo hồ sơ.</span></In>
-        <In at={3} className="dcard"><b>Kết quả kiểm chứng được</b><span>Code điều khiển luồng và tính điểm; mỗi trích dẫn trong báo cáo đều khớp với transcript và ghi hình.</span></In>
-      </div>
-      <In at={4} className="next">
-        <span className="gn-bar-label">CẢM ƠN</span>
-        <div className="gn-step"><div className="t">Xin cảm ơn quý thầy cô và hội đồng đã lắng nghe. Nhóm rất mong nhận được câu hỏi và góp ý.</div></div>
-      </In>
     </Page>
   );
 }
@@ -451,18 +357,18 @@ function Closing() {
 export default function Slides() {
   return (
     <Deck title="VoxHire — Nền tảng phỏng vấn tuyển dụng tự động" brand={BRAND}>
+      <Slide><Backdrop /></Slide>
       <Slide><Cover /></Slide>
       <Slide steps={1}><Survey /></Slide>
       <Slide steps={4}><Rounds /></Slide>
       <Slide steps={5}><Architecture /></Slide>
-      <Slide steps={1}><Database /></Slide>
       <Slide steps={2}><Tech /></Slide>
       <Slide steps={6}><VietnameseTurn /></Slide>
       <Slide steps={3}><Agents /></Slide>
       <Slide steps={2}><Output /></Slide>
       <Slide steps={4}><Infra /></Slide>
       <Slide steps={6}><Deploy /></Slide>
-      <Slide steps={4}><Closing /></Slide>
+      <Slide><Closing /></Slide>
     </Deck>
   );
 }
