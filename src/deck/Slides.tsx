@@ -55,7 +55,7 @@ function Survey() {
     ["Bài lập trình chấm tự động", [Y(), Y(), Y(), U], "Có, 4 ngôn ngữ"],
     ["Phỏng vấn trực tiếp với người", [Y(), Y(), Y(), U], "Có, hội đồng ≤ 4 người"],
     ["Nhiều vòng, HR duyệt từng vòng", [U, U, U, U], "Có, 3 vòng"],
-    ["Báo cáo có dẫn chứng", [Y(), Y(), Y("Theo tiêu chí"), Y()], "Có, mã kiểm chứng"],
+    ["Báo cáo có dẫn chứng", [Y(), Y(), Y("Theo tiêu chí"), Y()], "Có, code kiểm chứng"],
     ["Hỗ trợ tiếng Việt", [U, U, U, U], "Có"],
     ["Tự triển khai, tự chọn mô hình", [N, N, N, N], "Có"],
   ];
@@ -149,8 +149,8 @@ function Architecture() {
           <Caption items={[
             { t: "Toàn cảnh", d: "Mỗi dịch vụ chạy trong một container; máy phát triển và máy chủ dùng chung một tệp docker-compose.yml." },
             { t: "Một điểm truy cập", d: <>Người dùng chỉ làm việc với <code>frontend</code>: nginx trả giao diện và chuyển các yêu cầu <code>/api</code> sang backend.</> },
-            { t: "Lõi nghiệp vụ", d: <>Backend FastAPI giữ mọi trạng thái và quyền truy cập: 102 endpoint, 17 bảng PostgreSQL; <code>code-runner</code> chạy mã ứng viên, không có Internet.</> },
-            { t: "Tầng AI", d: <>Orchestrator điều khiển buổi sàng lọc và gọi LLM để sinh câu hỏi, chấm điểm; worker chỉ nghe và nói; <code>ai-services</code> là cầu nối REST. Kết quả gửi về backend qua webhook.</> },
+            { t: "Lõi nghiệp vụ", d: <>Backend FastAPI giữ mọi trạng thái và quyền truy cập: 102 endpoint, 17 bảng PostgreSQL; <code>code-runner</code> chạy code của ứng viên, không có Internet.</> },
+            { t: "Tầng AI", d: <>Orchestrator điều khiển buổi sàng lọc và gọi LLM để sinh câu hỏi, chấm điểm; worker chỉ nghe và nói; <code>ai-services</code> là REST bridge. Kết quả gửi về backend qua webhook.</> },
             { t: "Dịch vụ bên ngoài", d: "LLM gọi qua OpenRouter; STT, TTS chạy trên GPU của máy chủ, Groq chỉ dự phòng cho STT; LiveKit Cloud chuyển âm thanh, hình ảnh; video lưu lên kho S3." },
             { t: "Khi tắt AI", d: "Nếu tắt toàn bộ tầng AI, vòng sàng lọc chuyển sang trả lời trên trình duyệt và được backend chấm bằng luật cố định." },
           ]} />
@@ -170,7 +170,7 @@ type Ent = [string, number, number, string?];
 const ERD_W = 150, ERD_H = 38, RX = 610, RW = 170;
 const ERD_LEFT: Ent[] = [
   ["users", 10, 20, "tài khoản HR"], ["candidates", 10, 201, "ứng viên"], ["question_sets", 10, 382, "bộ câu hỏi"],
-  ["case_decisions", 190, 90], ["cases", 190, 201, "hồ sơ ứng tuyển"], ["activity_log", 190, 312, "nhật ký kiểm toán"],
+  ["case_decisions", 190, 90], ["cases", 190, 201, "hồ sơ ứng tuyển"], ["activity_log", 190, 312, "audit log"],
   ["problems", 380, 396, "ngân hàng đề"],
 ];
 const ERD_RIGHT = ["reschedule_requests", "recording_parts", "integrity_events", "answers", "transcript_lines",
@@ -211,7 +211,7 @@ function Database() {
   const orch: [string, string][] = [
     ["Buổi AI", "open_sessions, finished_sessions, event_replies"],
     ["Webhook", "webhook_outbox, webhook_dead"],
-    ["Chấm điểm", "grading_jobs (hàng đợi có lease)"],
+    ["Chấm điểm", "grading_jobs (queue có lease)"],
     ["LangGraph", "checkpoints, checkpoint_blobs, checkpoint_writes"],
   ];
   return (
@@ -221,7 +221,7 @@ function Database() {
         <Row grow>
           <article className="gn-glass gn-pad card erd" style={{ flex: 2.5 }}>
             <div className="erd-head"><span className="gn-eyebrow">CSDL VOXHIRE · 17 BẢNG</span>
-              <span className="erd-key"><i className="k-fk" />khóa ngoại (1 – n)<i className="k-lg" />liên kết logic</span></div>
+              <span className="erd-key"><i className="k-fk" />foreign key (1 – n)<i className="k-lg" />liên kết logic</span></div>
             <Erd />
           </article>
           <Card at={1} icon="volume" eyebrow="CSDL ORCHESTRATOR" title="Trạng thái buổi AI" style={{ flex: 1 }}>
@@ -269,7 +269,7 @@ function Tech() {
             <table className="tbl tech m"><tbody>{models.map(([a, b]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td></tr>)}</tbody></table>
           </In>
         </Row>
-        <In at={2} className="gn-mint gn-band"><i className="dot" /><p className="txt">Giám sát gian lận không dùng LLM: mô hình thị giác đánh dấu mốc, HR là người kết luận.</p></In>
+        <In at={2} className="gn-mint gn-band"><i className="dot" /><p className="txt">Giám sát gian lận không dùng LLM: mô hình computer vision đánh dấu mốc, HR là người kết luận.</p></In>
       </Body>
     </Page>
   );
@@ -288,13 +288,13 @@ function VietnameseTurn() {
           <Steps label="TỪNG BƯỚC" items={[
             { t: "Nghe", d: "Âm thanh từ micro đi qua LiveKit tới worker; Silero VAD tách những đoạn có tiếng nói." },
             { t: "Nhận dạng", d: <><code>whisper-large-v3-turbo</code> trên GPU của máy chủ chuyển giọng nói thành văn bản (Groq dự phòng); song song, cả lượt được nhận dạng lại với từ vựng lấy từ JD và CV, nhờ đó thuật ngữ IT đúng từ 50,8% lên 83,3% (50 câu giọng thật).</> },
-            { t: "Chốt lượt", d: "Bộ đoán hết lượt của LiveKit chưa hỗ trợ tiếng Việt, nên worker chốt lượt khi ứng viên im lặng 1,5 giây. Mặc định ứng viên không ngắt lời AI." },
-            { t: "Gửi Orchestrator", d: <>Văn bản qua lớp ASR fix, thay những từ nghe gần âm, rồi thành sự kiện <code>candidate_spoke</code> đi vào máy trạng thái; Orchestrator giao lượt cho LiveInterview.</> },
-            { t: "Sinh câu và kiểm duyệt", d: "LiveInterview nhận diện ý định (“em không biết”, xin gợi ý…) rồi chọn câu soạn sẵn hay sinh câu mới; LLM gemma-4-31b-it viết câu hỏi, Guard chặn câu lỗi, sinh lại một lần, vẫn bị chặn thì dùng câu an toàn." },
+            { t: "Turn detection", d: "Turn detector của LiveKit chưa hỗ trợ tiếng Việt, nên worker coi là hết lượt khi ứng viên im lặng 1,5 giây. Mặc định ứng viên không ngắt lời AI." },
+            { t: "Gửi Orchestrator", d: <>Văn bản qua lớp ASR fix, thay những từ nghe gần âm, rồi thành event <code>candidate_spoke</code> đi vào state machine; Orchestrator giao lượt cho LiveInterview.</> },
+            { t: "Sinh câu và Guard", d: "LiveInterview nhận diện intent (“em không biết”, xin gợi ý…) rồi chọn câu soạn sẵn hay sinh câu mới; LLM gemma-4-31b-it viết câu hỏi, Guard chặn câu lỗi, sinh lại một lần, vẫn bị chặn thì dùng câu an toàn." },
             { t: "Nói", d: <>Lệnh <code>say</code> về worker để đọc thành tiếng: VieNeu-TTS chạy trên GPU, gTTS dự phòng; đọc xong worker báo <code>agent_spoke</code> để tính thời gian im lặng từ lúc ứng viên nghe hết câu.</> },
           ]} />
         </Row>
-        <Band>Chờ AI trả lời khoảng 3,5–3,9 giây. Buổi tiếng Anh dùng chung luồng này, chỉ đổi STT, chốt lượt, prompt, Guard và TTS.</Band>
+        <Band>Chờ AI trả lời khoảng 3,5–3,9 giây. Buổi tiếng Anh dùng chung luồng này, chỉ đổi STT, turn detection, prompt, Guard và TTS.</Band>
       </Body>
     </Page>
   );
@@ -318,23 +318,23 @@ function Agents() {
             <In at={1} className="gn-glass gn-pad ag-orch">
               <Tile icon="tuning" />
               <div>
-                <div className="gn-eyebrow">MÁY TRẠNG THÁI · CHẠY BẰNG MÃ</div>
+                <div className="gn-eyebrow">STATE MACHINE · CHẠY BẰNG CODE</div>
                 <h3 className="gn-card-title">Orchestrator</h3>
                 <p className="gn-card-body sm">Giữ thời gian, thứ tự câu hỏi và trạng thái buổi; LLM không quyết định.</p>
               </div>
             </In>
             <div className="ag-row">
               {agent(2, "notebook", "TRƯỚC BUỔI", "Kế hoạch", "Đọc CV đối chiếu JD, gợi ý câu hỏi cho HR.", ["LLM"])}
-              {agent(2, "inference", "TRONG BUỔI", "Phỏng vấn", "Hỏi thêm, kiểm duyệt bằng Guard, nghe và nói.", ["LLM", "STT", "TTS"])}
-              {agent(2, "chart", "SAU BUỔI", "Chấm điểm", "Chấm 5 tiêu chí; mã kiểm trích dẫn và tính điểm.", ["LLM", "mã kiểm"])}
+              {agent(2, "inference", "TRONG BUỔI", "Phỏng vấn", "Hỏi thêm, lọc câu bằng Guard, nghe và nói.", ["LLM", "STT", "TTS"])}
+              {agent(2, "chart", "SAU BUỔI", "Chấm điểm", "Chấm 5 tiêu chí; code kiểm trích dẫn và tính điểm.", ["LLM", "code kiểm tra"])}
             </div>
           </div>
           <div className="ag-side">
-            {agent(3, "code", "VÒNG 1", "Bài lập trình", "Kho 30 bài đã kiểm định, chấm bằng test ẩn.", ["test ẩn", "LLM chỉ nhận xét"])}
-            {agent(3, "shield", "CẢ 3 VÒNG", "Giám sát", "Đánh dấu đoạn đáng xem lại, không tự xử lý.", ["thị giác máy tính"])}
+            {agent(3, "code", "VÒNG 1", "Bài lập trình", "Kho 30 bài đã kiểm định, chấm bằng hidden test.", ["LLM chỉ nhận xét"])}
+            {agent(3, "shield", "CẢ 3 VÒNG", "Giám sát", "Đánh dấu đoạn đáng xem lại, không tự xử lý.", ["computer vision"])}
           </div>
         </div>
-        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Việc cần đúng tuyệt đối do mã giữ; LLM chỉ làm việc cần ngôn ngữ.</p></In>
+        <In at={3} className="gn-mint gn-band"><i className="dot" /><p className="txt">Việc cần đúng tuyệt đối do code giữ; LLM chỉ làm việc cần ngôn ngữ.</p></In>
       </Body>
     </Page>
   );
@@ -345,14 +345,14 @@ function Agents() {
 function Output() {
   return (
     <Page>
-      <Head title="Đầu ra: báo cáo cho HR" section="KẾT QUẢ" lead="LLM chấm và viết nhận xét; điểm tổng, ngưỡng đạt và trích dẫn đều do mã kiểm tra lại." />
+      <Head title="Đầu ra: báo cáo cho HR" section="KẾT QUẢ" lead="LLM chấm và viết nhận xét; điểm tổng, ngưỡng đạt và trích dẫn đều do code kiểm tra lại." />
       <Body>
         <Row grow>
           <Card icon="chart" eyebrow="SAU KHI BUỔI KẾT THÚC" title="Từ transcript đến báo cáo" style={{ flex: 1.1 }}>
             <ol className="list sm">
               <li><b>Đóng gói bằng chứng</b>: transcript có mốc thời gian, câu hỏi, câu hỏi thêm; bỏ họ tên, email, số điện thoại.</li>
-              <li><b>Inspector chấm</b> (LLM, nhiệt độ 0): 5 tiêu chí, thang 0–5; trả lời đúng nhưng chung chung tối đa 3 điểm.</li>
-              <li><b>Mã kiểm tra lại</b>: chỉ giữ trích dẫn khớp nguyên văn, tính S = Σw·s / Σw; đạt khi S ≥ 3,5 (70/100).</li>
+              <li><b>Inspector chấm</b> (LLM, temperature 0): 5 tiêu chí, thang 0–5; trả lời đúng nhưng chung chung tối đa 3 điểm.</li>
+              <li><b>Code kiểm tra lại</b>: chỉ giữ trích dẫn khớp nguyên văn, tính S = Σw·s / Σw; đạt khi S ≥ 3,5 (70/100).</li>
               <li><b>Gửi về backend</b> qua webhook có thứ tự; HR được báo ngay khi báo cáo sẵn sàng.</li>
             </ol>
           </Card>
@@ -380,18 +380,18 @@ function Infra() {
       <Head title="Hạ tầng và vận hành" section="TRIỂN KHAI" lead="VoxHire chạy trên một máy chủ có GPU, khai báo trong một tệp Docker Compose." />
       <Body>
         <Scene3D def={SCENES.infra} style={{ height: 372 }}
-          label="Sơ đồ 3D: người dùng vào qua cổng nginx tới nhóm dịch vụ lõi gồm frontend, backend, code-runner, PostgreSQL; nhóm AI gồm orchestrator, interview-agent, STT, TTS và ai-services dùng GPU; Prometheus và Loki thu số đo, nhật ký cho Grafana và bot Telegram." />
+          label="Sơ đồ 3D: người dùng vào qua gateway nginx tới nhóm service lõi gồm frontend, backend, code-runner, PostgreSQL; nhóm AI gồm orchestrator, interview-agent, STT, TTS và ai-services dùng GPU; Prometheus và Loki thu metrics, log cho Grafana và bot Telegram." />
         <div className="cap-row">
           <Caption items={[
-            { t: "Toàn cảnh", d: "Các dịch vụ chia nhóm bằng profile: nhóm lõi luôn chạy, nhóm AI và cổng công khai bật thêm khi cần." },
-            { t: "Một cổng công khai", d: "Người dùng chỉ đi vào qua cổng nginx bằng HTTPS. Cổng không khởi động lại khi deploy, nên luôn trả lời được, kể cả bằng trang bảo trì." },
-            { t: "Nhóm lõi", d: <>Dịch vụ tự khởi động lại khi gặp lỗi. <code>code-runner</code> ở mạng riêng, không có Internet, nên mã của ứng viên bị cô lập.</> },
-            { t: "Nhóm AI", d: "Whisper, Kokoro, VieNeu và bộ dò điện thoại D-FINE-S dùng chung GPU của máy chủ; LLM vẫn gọi qua API." },
-            { t: "Giám sát", d: "Grafana gom số đo và nhật ký, chỉ mở trong mạng nội bộ của nhóm. Bot Telegram gửi cảnh báo, báo cáo hằng ngày và trả lời câu hỏi từ nhật ký." },
+            { t: "Toàn cảnh", d: "Các service chia nhóm bằng profile: nhóm lõi luôn chạy, nhóm AI và gateway bật thêm khi cần." },
+            { t: "Gateway", d: "Người dùng chỉ đi vào qua gateway nginx bằng HTTPS. Gateway không restart khi deploy, nên lúc đó người dùng vẫn thấy trang maintenance." },
+            { t: "Nhóm lõi", d: <>Service tự restart khi gặp lỗi. <code>code-runner</code> ở internal network, không có Internet, nên code của ứng viên bị cô lập.</> },
+            { t: "Nhóm AI", d: "Whisper, Kokoro, VieNeu và phone detector D-FINE-S dùng chung GPU của máy chủ; LLM vẫn gọi qua API." },
+            { t: "Monitoring", d: "Dashboard Grafana gom metrics và log, chỉ mở trong mạng nội bộ của nhóm. Bot Telegram gửi alert, báo cáo ngày và đọc log để trả lời." },
           ]} />
           <div className="legend gn-glass">
-            <span><i className="sw sw-core" />Dịch vụ</span><span><i className="sw sw-data" />Dữ liệu</span><span><i className="sw sw-ext" />Bên ngoài</span>
-            <span><i className="ln" />Nghiệp vụ</span><span><i className="ln syn" />AI, giám sát</span><span className="hint">Kéo để xoay</span>
+            <span><i className="sw sw-core" />Service</span><span><i className="sw sw-data" />Dữ liệu</span><span><i className="sw sw-ext" />Bên ngoài</span>
+            <span><i className="ln" />Nghiệp vụ</span><span><i className="ln syn" />AI, monitoring</span><span className="hint">Kéo để xoay</span>
           </div>
         </div>
       </Body>
@@ -404,21 +404,21 @@ function Infra() {
 function Deploy() {
   return (
     <Page>
-      <Head title="Quy trình deploy tự động" section="TRIỂN KHAI" lead="Hợp nhất vào stg là deploy, với điều kiện CI đạt hết và không có buổi phỏng vấn nào đang diễn ra." />
+      <Head title="Quy trình deploy tự động" section="TRIỂN KHAI" lead="Merge vào stg là deploy, với điều kiện CI pass và không có buổi phỏng vấn nào đang diễn ra." />
       <Body>
         <Row grow>
           <Scene3D def={SCENES.deploy} style={{ flex: 1, height: "100%" }}
-            label="Sơ đồ 3D: pull request vào nhánh stg, CI chạy bảy công việc, runner trên máy chủ nhận lệnh, chờ buổi phỏng vấn kết thúc, dựng image, kiểm tra sức khỏe rồi chạy bản mới; lỗi thì quay lui bản trước." />
+            label="Sơ đồ 3D: pull request vào branch stg, CI chạy 7 job, self-hosted runner nhận lệnh, chờ buổi phỏng vấn kết thúc, build image, health check rồi chạy bản mới; lỗi thì rollback." />
           <Steps label="TỪNG BƯỚC" items={[
-            { t: "Pull request", d: <>Mỗi thay đổi nằm trên nhánh riêng, được review rồi hợp nhất vào <code>stg</code>.</> },
-            { t: "CI trên GitHub Actions", d: "7 công việc: tập lệnh, giao diện, kho đề, sandbox, backend, API trên container thật và lớp AI. Một công việc lỗi là không deploy." },
-            { t: "Runner tự quản", d: "Runner đặt ngay trên máy chủ nhận đúng commit vừa qua CI, nên không phải mở cổng SSH cho GitHub." },
+            { t: "Pull request", d: <>Mỗi thay đổi nằm trên một branch riêng, được review rồi merge vào <code>stg</code>.</> },
+            { t: "CI trên GitHub Actions", d: "7 job: shellcheck, frontend, kho đề, code-runner, backend unit test, smoke test API và ai-services. Một job fail là không deploy." },
+            { t: "Self-hosted runner", d: "Runner đặt ngay trên máy chủ nhận đúng commit vừa qua CI, nên không phải mở cổng SSH cho GitHub." },
             { t: "Chờ buổi phỏng vấn", d: "Nếu có buổi đang diễn ra hoặc đang chấm, deploy chờ tới 45 phút mỗi lượt để không cắt ngang ứng viên." },
-            { t: "Dựng và khởi động lại", d: "Image mới được dựng khi bản cũ vẫn chạy; sau đó bật trang bảo trì và chỉ khởi động lại dịch vụ có thay đổi." },
-            { t: "Kiểm tra, lỗi thì quay lui", warn: true, d: "Backend và frontend phải trả lời được. Nếu không, hệ thống tự quay về commit trước và dựng lại." },
+            { t: "Build và restart", d: "Image mới được build khi bản cũ vẫn chạy; sau đó bật trang maintenance và chỉ restart service có thay đổi." },
+            { t: "Health check, lỗi thì rollback", warn: true, d: "Backend và frontend phải pass health check. Nếu không, hệ thống tự rollback về commit trước và build lại." },
           ]} />
         </Row>
-        <Band>Nhánh <code>main</code> chỉ nhận <code>stg</code> khi bản trên máy chủ đã chạy ổn định và cả nhóm đồng ý.</Band>
+        <Band>Branch <code>main</code> chỉ nhận <code>stg</code> khi bản trên máy chủ đã chạy ổn định và cả nhóm đồng ý.</Band>
       </Body>
     </Page>
   );
@@ -437,8 +437,8 @@ function Closing() {
       </div>
       <div className="dcards">
         <In at={1} className="dcard"><b>Ba vòng, một quy trình</b><span>Bài OA chấm bằng test, AI phỏng vấn giọng nói, hội đồng phỏng vấn trực tiếp; HR duyệt sau mỗi vòng.</span></In>
-        <In at={2} className="dcard"><b>Song ngữ từ thiết kế</b><span>Tiếng Việt và tiếng Anh dùng chung một luồng; STT, chốt lượt, prompt, Guard và TTS đổi theo hồ sơ.</span></In>
-        <In at={3} className="dcard"><b>Kết quả kiểm chứng được</b><span>Mã điều khiển luồng và tính điểm; mỗi trích dẫn trong báo cáo đều khớp với transcript và ghi hình.</span></In>
+        <In at={2} className="dcard"><b>Song ngữ từ thiết kế</b><span>Tiếng Việt và tiếng Anh dùng chung một luồng; STT, turn detection, prompt, Guard và TTS đổi theo hồ sơ.</span></In>
+        <In at={3} className="dcard"><b>Kết quả kiểm chứng được</b><span>Code điều khiển luồng và tính điểm; mỗi trích dẫn trong báo cáo đều khớp với transcript và ghi hình.</span></In>
       </div>
       <In at={4} className="next">
         <span className="gn-bar-label">CẢM ƠN</span>
